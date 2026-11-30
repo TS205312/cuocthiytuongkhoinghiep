@@ -1,0 +1,35 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Capacitor native projects (generated)
+android/
+ios/
+
+# Test artifacts
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Lockfile (giữ nguyên, không format)
+package-lock.json
+
+# Binary / ảnh
+public/images/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.ico
+*.zip
+
+# SQL (Prettier không hỗ trợ mặc định)
+supabase/**/*.sql
+
+# Khác
+.git/
+.env
+.env.local

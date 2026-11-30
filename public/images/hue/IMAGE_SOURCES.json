@@ -1,0 +1,41 @@
+{
+  "policy": "Use each local image only for its named Hue place. Preserve author, license, and sourcePage when copying or transforming. Do not label unrelated city imagery as Hue.",
+  "assets": [
+    {
+      "id": "imperial-city",
+      "file": "/images/hue/imperial-city.jpg",
+      "subject": "imperial-city",
+      "title": "Gate in Imperial City, Huế (III).jpg",
+      "author": "Supanut Arunoprayote",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gate_in_Imperial_City,_Hu%E1%BA%BF_(III).jpg",
+      "source": "Wikimedia Commons",
+      "verifiedLocation": "Hue, Vietnam"
+    },
+    {
+      "id": "thien-mu",
+      "file": "/images/hue/thien-mu.jpg",
+      "subject": "thien-mu",
+      "title": "Exit gate of Thiên Mụ Pagoda.jpg",
+      "author": "SerChevalerie",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg",
+      "source": "Wikimedia Commons",
+      "verifiedLocation": "Hue, Vietnam"
+    },
+    {
+      "id": "dong-ba",
+      "file": "/images/hue/dong-ba.jpg",
+      "subject": "dong-ba",
+      "title": "Bún bò Huế - Chợ Đông Ba (2024) - img 01.jpg",
+      "author": "Chainwit.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_b%C3%B2_Hu%E1%BA%BF_-_Ch%E1%BB%A3_%C4%90%C3%B4ng_Ba_(2024)_-_img_01.jpg",
+      "source": "Wikimedia Commons",
+      "verifiedLocation": "Hue, Vietnam"
+    }
+  ]
+}

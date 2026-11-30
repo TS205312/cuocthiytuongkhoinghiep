@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f5ddb4" />
+      <stop offset="1" stop-color="#a52422" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)" />
+  <circle cx="400" cy="250" r="100" fill="#fff" fill-opacity=".18" />
+  <path d="M280 340h240l-28 130H308z" fill="#fff3df" fill-opacity=".82" />
+  <path
+    d="M300 340l25-75h150l25 75"
+    fill="none"
+    stroke="#7c1719"
+    stroke-width="16"
+    stroke-linejoin="round"
+  />
+  <text
+    x="400"
+    y="535"
+    text-anchor="middle"
+    font-family="Arial,sans-serif"
+    font-size="30"
+    font-weight="700"
+    fill="#fff8ef"
+  >
+    CHẠM VIỆT · SẢN PHẨM ĐỊA PHƯƠNG
+  </text>
+</svg>

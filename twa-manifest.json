@@ -1,0 +1,24 @@
+{
+  "packageId": "com.chamviet.app",
+  "host": "YOUR-PROD-DOMAIN",
+  "name": "Chạm Việt",
+  "launcherName": "Chạm Việt",
+  "displayNotification": true,
+  "themeColor": "#85131a",
+  "navigationColor": "#85131a",
+  "backgroundColor": "#faf5eb",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://YOUR-PROD-DOMAIN/icons/icon-512.png",
+  "maskableIconUrl": "https://YOUR-PROD-DOMAIN/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "chamviet"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://YOUR-PROD-DOMAIN/manifest.webmanifest"
+}
