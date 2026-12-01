@@ -26,3 +26,9 @@ const existing = await findUserByEmail("user@chamviet.local");
 > Lưu ý: đây là store dạng file, chỉ nên dùng ở server (Node.js), không gọi trực
 > tiếp từ client. Khi chuyển sang Supabase, dữ liệu user thật nằm ở bảng
 > `public.profiles`.
+
+## Bộ dữ liệu điểm đến toàn quốc
+
+- `cham_viet_destination_profiles_102.json` — bộ dữ liệu khởi tạo gồm **34 đơn vị hành chính cấp tỉnh** hiện hành (`administrative_units`) và **102 hồ sơ điểm đến** (`destination_profiles`), kèm `legacy_names_for_search` để tìm kiếm theo tên tỉnh cũ sau sắp xếp.
+- Migration & rollback: `supabase/migrations/0006_national_destinations.sql` và `supabase/migrations/0006_national_destinations.rollback.sql`.
+- Logic merge & deduplicate an toàn (giữ nguyên dữ liệu Huế hiện có): `lib/data/destinations.ts` và `lib/data/import_national_102.ts`.

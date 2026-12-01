@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="300 140 600 600">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C5263A"/>
+      <stop offset="1" stop-color="#871628"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3D58A"/>
+      <stop offset="0.55" stop-color="#C99A43"/>
+      <stop offset="1" stop-color="#F2D48C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="600" cy="440" r="300" fill="url(#red)"/>
+  <circle cx="600" cy="440" r="270" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <circle cx="600" cy="440" r="247" fill="none" stroke="#F1D18A" stroke-width="3" opacity=".9"/>
+  <g transform="translate(600 440)" stroke="#F1D18A" stroke-width="8" stroke-linecap="round">
+    <g id="ray"><path d="M0 -205 L0 -174"/><path d="M0 -164 L0 -153" stroke-width="3"/></g>
+    <use href="#ray" transform="rotate(22.5)"/><use href="#ray" transform="rotate(45)"/>
+    <use href="#ray" transform="rotate(67.5)"/><use href="#ray" transform="rotate(90)"/>
+    <use href="#ray" transform="rotate(112.5)"/><use href="#ray" transform="rotate(135)"/>
+    <use href="#ray" transform="rotate(157.5)"/><use href="#ray" transform="rotate(180)"/>
+    <use href="#ray" transform="rotate(202.5)"/><use href="#ray" transform="rotate(225)"/>
+    <use href="#ray" transform="rotate(247.5)"/><use href="#ray" transform="rotate(270)"/>
+    <use href="#ray" transform="rotate(292.5)"/><use href="#ray" transform="rotate(315)"/>
+    <use href="#ray" transform="rotate(337.5)"/>
+  </g>
+  <circle cx="600" cy="440" r="158" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <circle cx="600" cy="440" r="139" fill="none" stroke="#F1D18A" stroke-width="3"/>
+  <circle cx="600" cy="440" r="105" fill="none" stroke="#F1D18A" stroke-width="3"/>
+  <circle cx="600" cy="440" r="54" fill="url(#gold)"/>
+  <g transform="translate(600 440)" fill="#9B1E30">
+    <path d="M0 -43 L8 -13 L32 -29 L15 -5 L44 0 L15 8 L30 32 L7 15 L0 44 L-8 15 L-32 30 L-15 7 L-44 0 L-15 -8 L-30 -32 L-7 -15 Z"/>
+    <circle r="12" fill="#F7E3B4"/>
+  </g>
+  <g fill="none" stroke="#F1D18A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M485 340 Q505 321 525 340 Q544 323 563 339"/>
+    <path d="M637 340 Q656 321 676 340 Q695 323 715 339"/>
+    <path d="M485 540 Q505 521 525 540 Q544 523 563 539"/>
+    <path d="M637 540 Q656 521 676 540 Q695 523 715 539"/>
+  </g>
+  <g fill="#F1D18A">
+    <circle cx="600" cy="278" r="7"/><circle cx="600" cy="602" r="7"/>
+    <circle cx="438" cy="440" r="7"/><circle cx="762" cy="440" r="7"/>
+    <circle cx="485" cy="325" r="5"/><circle cx="715" cy="325" r="5"/>
+    <circle cx="485" cy="555" r="5"/><circle cx="715" cy="555" r="5"/>
+  </g>
+</svg>

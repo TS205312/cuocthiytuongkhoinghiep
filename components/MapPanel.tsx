@@ -2,7 +2,7 @@
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import { useEffect } from "react";
-import type { Place } from "@/lib/data";
+import type { DestinationProfile } from "@/lib/data";
 
 const icon = (emoji: string, color = "#8e1016") =>
   L.divIcon({
@@ -14,6 +14,7 @@ const icon = (emoji: string, color = "#8e1016") =>
   });
 const placeIcon = icon("✦");
 const userIcon = icon("●", "#2462c7");
+
 function Recenter({ center }: { center: [number, number] }) {
   const map = useMap();
   useEffect(() => {
@@ -24,20 +25,31 @@ function Recenter({ center }: { center: [number, number] }) {
   }, [center, map]);
   return null;
 }
+
 export default function MapPanel({
   places,
   userPosition,
+  centerOverride,
   onPlace,
   label,
   categoryLabel,
 }: {
-  places: Place[];
+  places: DestinationProfile[];
   userPosition: [number, number] | null;
+  centerOverride?: [number, number] | null;
   onPlace: (id: string) => void;
   label: string;
   categoryLabel: (type: string) => string;
 }) {
-  const center: [number, number] = userPosition ?? [16.466, 107.59];
+  const center: [number, number] =
+    userPosition ?? centerOverride ?? [16.466, 107.59];
+  const verifiedPins = places.filter(
+    (p) =>
+      p.coordinates_status === "verified" &&
+      p.latitude !== null &&
+      p.longitude !== null,
+  );
+
   return (
     <div className="map-box">
       <MapContainer center={center} zoom={13} scrollWheelZoom={false}>
@@ -46,12 +58,16 @@ export default function MapPanel({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <Recenter center={center} />
-        {places.map((p) => (
-          <Marker key={p.id} position={[p.lat, p.lng]} icon={placeIcon}>
+        {verifiedPins.map((p) => (
+          <Marker
+            key={p.id}
+            position={[p.latitude!, p.longitude!]}
+            icon={placeIcon}
+          >
             <Popup>
               <b>{p.name}</b>
               <br />
-              {categoryLabel(p.type)}
+              {p.province_name} · {categoryLabel(p.type)}
               <br />
               <button
                 onClick={() => onPlace(p.id)}

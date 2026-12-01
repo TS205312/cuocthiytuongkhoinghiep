@@ -33,22 +33,34 @@ import {
   LogOut,
   ExternalLink,
   ClipboardList,
+  Globe,
+  Phone,
+  Building2,
 } from "lucide-react";
+import AdminDestinationsPanel from "@/components/AdminDestinationsPanel";
 import {
+  administrativeUnits as initialAdministrativeUnits,
   categories,
+  destinationProfiles as initialDestinationProfiles,
   events,
+  eventStatus,
+  eventWhen,
+  filterAdministrativeUnits,
+  filterDestinations,
   formatVnd,
-  places,
-  type Place,
+  regions as initialRegions,
+  type AdministrativeUnit,
+  type DestinationProfile,
   type Product,
 } from "@/lib/data";
 import { distanceKm } from "@/lib/geo";
 import {
   detectedLocale,
   eventText,
+  languageFlags,
   languageNames,
-  placeText,
   productText,
+  resolveDestinationField,
   t,
   type Locale,
 } from "@/lib/i18n";
@@ -139,7 +151,7 @@ function normalizePersisted<T>(key: string, value: unknown, initial: T): T {
     ) as T;
   if (key === "cv-favorites" || key === "cv-itinerary") {
     if (!Array.isArray(value)) return initial;
-    const validIds = new Set(places.map((place) => place.id));
+    const validIds = new Set(initialDestinationProfiles.map((place) => place.id));
     return [
       ...new Set(
         value.filter(
@@ -194,12 +206,23 @@ export default function AppShell() {
   const [page, setPage] = useState<Page>("home"),
     [query, setQuery] = useState(""),
     [exploreFilter, setExploreFilter] = useState("Tất cả"),
+    [regionFilter, setRegionFilter] = useState("Tất cả"),
+    [provinceFilter, setProvinceFilter] = useState("all"),
+    [manualProvinceId, setManualProvinceId] = useState("all"),
+    [manualPlaceId, setManualPlaceId] = useState(""),
+    [showDirectory, setShowDirectory] = useState(false),
     [marketFilter, setMarketFilter] = useState("all"),
     [radiusKm, setRadiusKm] = useState(10),
     [locale, setLocale] = usePersisted<Locale>("cv-locale", "vi"),
     [favorites, setFavorites] = usePersisted<string[]>("cv-favorites", []),
     [itinerary, setItinerary] = usePersisted<string[]>("cv-itinerary", []),
     [cart, setCart, cartStorageReady] = usePersisted<CartItem[]>("cv-cart", []),
+    [allUnits, setAllUnits] = useState<AdministrativeUnit[]>(
+      initialAdministrativeUnits,
+    ),
+    [allDestinations, setAllDestinations] = useState<DestinationProfile[]>(
+      initialDestinationProfiles,
+    ),
     [marketProducts, setMarketProducts] = useState<Product[]>([]),
     [marketConfigured, setMarketConfigured] = useState(false),
     [cartOwner, setCartOwner] = useState<string | null>(null),
@@ -208,16 +231,18 @@ export default function AppShell() {
       phone: "",
       address: "",
     }),
-    [selected, setSelected] = useState<Place | null>(null),
+    [selected, setSelected] = useState<DestinationProfile | null>(null),
     [selectedEvent, setSelectedEvent] = useState<
       (typeof events)[number] | null
     >(null),
     [modal, setModal] = useState<"cart" | "qr" | null>(null),
-    [qrPlace, setQrPlace] = useState<Place | null>(null),
+    [qrPlace, setQrPlace] = useState<DestinationProfile | null>(null),
     [langOpen, setLangOpen] = useState(false),
     [toastMsg, setToastMsg] = useState(""),
     [position, setPosition] = useState<[number, number] | null>(null),
     [locating, setLocating] = useState(false),
+    [locationDenied, setLocationDenied] = useState(false),
+    [manualPickerOpen, setManualPickerOpen] = useState(false),
     [session, setSession] = useState<Session>(null),
     [roles, setRoles] = useState<string[]>([]),
     [authBusy, setAuthBusy] = useState(false),
@@ -270,6 +295,17 @@ export default function AppShell() {
         setMarketConfigured(false);
         setMarketProducts([]);
       });
+    fetch("/api/destinations")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.allAdministrativeUnits) && d.allAdministrativeUnits.length) {
+          setAllUnits(d.allAdministrativeUnits);
+        }
+        if (d.configured && Array.isArray(d.destinations) && d.destinations.length) {
+          setAllDestinations(d.destinations);
+        }
+      })
+      .catch(() => {});
   }, []);
   const currentUserId = session?.id;
   useEffect(() => {
@@ -367,8 +403,17 @@ export default function AppShell() {
     const url = new URL(window.location.href);
     const pid = url.searchParams.get("place");
     if (pid) {
-      const place = places.find((p) => p.id === pid);
+      const place = initialDestinationProfiles.find(
+        (p) => (p.id === pid || p.seed_id === pid || p.slug === pid) && p.data_status === "approved",
+      );
       if (place) requestAnimationFrame(() => setSelected(place));
+    }
+    const prov = url.searchParams.get("province");
+    if (prov && initialAdministrativeUnits.some((u) => u.id === prov)) {
+      requestAnimationFrame(() => {
+        setProvinceFilter(prov);
+        setPage("explore");
+      });
     }
     fetch("/api/auth", { method: "GET" })
       .then((r) => r.json())
@@ -397,23 +442,39 @@ export default function AppShell() {
     document.documentElement.lang = locale;
     document.title = `${tr("discover")} — CHẠM VIỆT`;
   }, [locale, tr]);
-  const savedPlaces = useMemo(
-    () => places.filter((p) => favorites.includes(p.id)),
-    [favorites],
+  const approvedDestinations = useMemo(
+    () => allDestinations.filter((p) => p.data_status === "approved"),
+    [allDestinations],
   );
-  const visiblePlaces = useMemo(
+  const availableRegions = useMemo(
     () =>
-      places.filter(
-        (p) =>
-          p.locationVerified &&
-          (exploreFilter === "Tất cả" || p.type === exploreFilter) &&
-          (!query ||
-            `${p.name} ${placeText(locale, p.id, "description", p.description)} ${p.type}`
-              .toLowerCase()
-              .includes(query.toLowerCase())),
-      ),
-    [exploreFilter, locale, query],
+      allUnits.length
+        ? [...new Set(allUnits.map((u) => u.region))]
+        : initialRegions,
+    [allUnits],
   );
+  const filteredUnits = useMemo(
+    () =>
+      filterAdministrativeUnits(allUnits, {
+        region: regionFilter,
+        query,
+      }),
+    [allUnits, regionFilter, query],
+  );
+  const savedPlaces = useMemo(
+    () => approvedDestinations.filter((p) => favorites.includes(p.id)),
+    [approvedDestinations, favorites],
+  );
+  const visiblePlaces = useMemo(() => {
+    const base = filterDestinations(approvedDestinations, allUnits, {
+      region: regionFilter,
+      provinceId: provinceFilter,
+      category: exploreFilter,
+      query,
+      includeDrafts: false,
+    });
+    return base;
+  }, [approvedDestinations, allUnits, regionFilter, provinceFilter, exploreFilter, query]);
   const cartProducts = cart
     .map((item) => ({
       product: marketProducts.find((p) => p.id === item.id)!,
@@ -426,29 +487,58 @@ export default function AppShell() {
     ),
     cartCount = cart.reduce((n, x) => n + x.quantity, 0);
   const sortedNearby = useMemo(() => {
-    const verified = places.filter((p) => p.locationVerified);
-    return position
-      ? verified
-          .filter((p) => distanceKm(position, [p.lat, p.lng]) <= radiusKm)
-          .sort(
-            (a, b) =>
-              distanceKm(position, [a.lat, a.lng]) -
-              distanceKm(position, [b.lat, b.lng]),
-          )
-      : verified;
-  }, [position, radiusKm]);
-  const mapPlaces = useMemo(
-    () =>
-      places.filter(
+    if (position) {
+      return filterDestinations(approvedDestinations, allUnits, {
+        center: position,
+        radiusKm,
+        includeDrafts: false,
+      });
+    }
+    if (manualProvinceId !== "all") {
+      return filterDestinations(approvedDestinations, allUnits, {
+        provinceId: manualProvinceId,
+        includeDrafts: false,
+      });
+    }
+    return approvedDestinations.filter(
+      (p) =>
+        p.coordinates_status === "verified" &&
+        p.latitude !== null &&
+        p.longitude !== null,
+    );
+  }, [approvedDestinations, allUnits, position, radiusKm, manualProvinceId]);
+  const mapPlaces = useMemo(() => {
+    return sortedNearby.filter(
+      (p) =>
+        p.coordinates_status === "verified" &&
+        p.latitude !== null &&
+        p.longitude !== null,
+    );
+  }, [sortedNearby]);
+  const manualCenterOverride = useMemo<[number, number] | null>(() => {
+    if (position) return null;
+    if (manualPlaceId) {
+      const target = approvedDestinations.find(
         (p) =>
-          p.locationVerified &&
-          (!position || distanceKm(position, [p.lat, p.lng]) <= radiusKm),
-      ),
-    [position, radiusKm],
-  );
+          p.id === manualPlaceId &&
+          p.coordinates_status === "verified" &&
+          p.latitude !== null &&
+          p.longitude !== null,
+      );
+      if (target) return [target.latitude!, target.longitude!];
+    }
+    if (manualProvinceId !== "all") {
+      const firstInProvince = mapPlaces.find(
+        (p) => p.province_id === manualProvinceId,
+      );
+      if (firstInProvince)
+        return [firstInProvince.latitude!, firstInProvince.longitude!];
+    }
+    return null;
+  }, [position, manualPlaceId, manualProvinceId, approvedDestinations, mapPlaces]);
   const itineraryPlaces = useMemo(
-    () => places.filter((p) => itinerary.includes(p.id)),
-    [itinerary],
+    () => approvedDestinations.filter((p) => itinerary.includes(p.id)),
+    [approvedDestinations, itinerary],
   );
   function go(p: Page, keepQuery = false) {
     setPage(p);
@@ -495,6 +585,8 @@ export default function AppShell() {
   }
   function locate() {
     if (!navigator.geolocation) {
+      setLocationDenied(true);
+      setManualPickerOpen(true);
       tell(tr("locationDenied"));
       return;
     }
@@ -502,11 +594,16 @@ export default function AppShell() {
     navigator.geolocation.getCurrentPosition(
       (p) => {
         setPosition([p.coords.latitude, p.coords.longitude]);
+        setLocationDenied(false);
         setLocating(false);
         tell(tr("locationFound"));
       },
       (error) => {
         setLocating(false);
+        if (error.code === 1) {
+          setLocationDenied(true);
+          setManualPickerOpen(true);
+        }
         tell(
           error.code === 1
             ? tr("locationPermissionDenied")
@@ -516,10 +613,15 @@ export default function AppShell() {
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
     );
   }
-  function distance(p: Place) {
-    if (!p.locationVerified) return tr("locationUnverified");
+  function distance(p: DestinationProfile) {
+    if (
+      p.coordinates_status !== "verified" ||
+      p.latitude === null ||
+      p.longitude === null
+    )
+      return tr("coordsPendingBadge");
     if (!position) return tr("distanceUnavailable");
-    const d = distanceKm(position, [p.lat, p.lng]);
+    const d = distanceKm(position, [p.latitude, p.longitude]);
     return d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`;
   }
   async function auth(
@@ -728,17 +830,11 @@ export default function AppShell() {
       }
     }
   }
-  const imageBanner = "/images/hue/imperial-city.jpg";
   const pageContent = () => {
     if (page === "home")
       return (
         <>
-          <section
-            className="hero"
-            style={{
-              backgroundImage: `linear-gradient(0deg,#29100cea 0%,#30150b65 43%,#1e171300 100%),url('${imageBanner}')`,
-            }}
-          >
+          <section className="hero">
             <div className="hero-content">
               <span className="kicker">{tr("heroKicker")}</span>
               <h1>{tr("discover")}</h1>
@@ -755,7 +851,10 @@ export default function AppShell() {
                 <span className="glass-chip">
                   {position
                     ? `${sortedNearby.length} ${tr("nearby")}`
-                    : "Huế · Việt Nam"}
+                    : manualProvinceId !== "all"
+                      ? allUnits.find((u) => u.id === manualProvinceId)?.name ??
+                        "Việt Nam"
+                      : `${allUnits.length} Tỉnh/Thành · Việt Nam`}
                 </span>
               </div>
             </div>
@@ -814,19 +913,56 @@ export default function AppShell() {
             </div>
           </section>
           <section className="content section">
+            <div className="section-head">
+              <div>
+                <h2 className="section-title">{tr("provincesDirectory")}</h2>
+                <p className="section-subtitle">
+                  {tr("provincesDirectorySub")}
+                </p>
+              </div>
+              <button
+                className="link-button"
+                onClick={() => {
+                  setShowDirectory(true);
+                  go("explore");
+                }}
+              >
+                {tr("seeAll")} <ChevronRight size={13} />
+              </button>
+            </div>
+            <div className="filter-row" style={{ padding: "2px 0 4px" }}>
+              {availableRegions.map((reg) => (
+                <button
+                  key={reg}
+                  className="filter-chip"
+                  onClick={() => {
+                    setRegionFilter(reg);
+                    setProvinceFilter("all");
+                    setShowDirectory(true);
+                    go("explore");
+                  }}
+                >
+                  {reg}
+                </button>
+              ))}
+            </div>
+          </section>
+          <section className="content section">
             <div className="feature-banner">
               <span className="tag gold">
                 <Sparkles size={10} /> {tr("featured")}
               </span>
               <h3>
-                Huế — miền di sản
+                {tr("featureTitle1")}
                 <br />
-                bên dòng Hương
+                {tr("featureTitle2")}
               </h3>
-              <p>Đi qua lịch sử, chạm vào đời sống hôm nay.</p>
+              <p>{tr("featureDesc")}</p>
               <button
                 className="btn-secondary"
-                onClick={() => setSelected(places[0])}
+                onClick={() =>
+                  setSelected(approvedDestinations[0] ?? null)
+                }
               >
                 {tr("details")} <ChevronRight size={14} />
               </button>
@@ -841,7 +977,7 @@ export default function AppShell() {
                 </p>
               </div>
               <button className="link-button" onClick={() => go("map")}>
-                {tr("seeAll")} →
+                {tr("seeAll")} <ChevronRight size={13} />
               </button>
             </div>
             <div className="scroll-row">
@@ -866,7 +1002,7 @@ export default function AppShell() {
                 <p className="section-subtitle">{tr("marketSub")}</p>
               </div>
               <button className="link-button" onClick={() => go("market")}>
-                {tr("seeAll")} →
+                {tr("seeAll")} <ChevronRight size={13} />
               </button>
             </div>
             <div className="scroll-row">
@@ -889,7 +1025,7 @@ export default function AppShell() {
                 <p className="section-subtitle">{tr("eventsSub")}</p>
               </div>
               <button className="link-button" onClick={() => go("events")}>
-                {tr("seeAll")} →
+                {tr("seeAll")} <ChevronRight size={13} />
               </button>
             </div>
             <EventList
@@ -905,7 +1041,7 @@ export default function AppShell() {
                 <p className="section-subtitle">{tr("mapSub")}</p>
               </div>
               <button className="link-button" onClick={() => go("map")}>
-                {tr("seeAll")} →
+                {tr("seeAll")} <ChevronRight size={13} />
               </button>
             </div>
             <button
@@ -917,9 +1053,9 @@ export default function AppShell() {
                 <MapPin size={11} /> OpenStreetMap
               </span>
               <h3>
-                Khám phá xung quanh
+                {tr("mapTitle1")}
                 <br />
-                theo nhịp của riêng bạn
+                {tr("mapTitle2")}
               </h3>
               <p>{position ? tr("locationFound") : tr("enableLocation")}</p>
             </button>
@@ -930,7 +1066,7 @@ export default function AppShell() {
       return (
         <>
           <PageHead title={tr("explore")} subtitle={tr("discoverSub")} />
-          <div className="content" style={{ paddingTop: 7 }}>
+          <div className="content" style={{ paddingTop: 7, paddingBottom: 6 }}>
             <div className="search-bar">
               <Search size={17} />
               <input
@@ -940,13 +1076,62 @@ export default function AppShell() {
                 placeholder={tr("search")}
               />
             </div>
+            <div className="geo-filter-bar">
+              <select
+                aria-label={tr("regionLabel")}
+                value={regionFilter}
+                onChange={(e) => {
+                  setRegionFilter(e.target.value);
+                  setProvinceFilter("all");
+                }}
+              >
+                <option value="Tất cả">{tr("allRegions")}</option>
+                {availableRegions.map((reg) => (
+                  <option key={reg} value={reg}>
+                    {reg}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label={tr("provinceLabel")}
+                value={provinceFilter}
+                onChange={(e) => setProvinceFilter(e.target.value)}
+              >
+                <option value="all">{tr("allProvinces")}</option>
+                {allUnits
+                  .filter(
+                    (u) =>
+                      regionFilter === "Tất cả" || u.region === regionFilter,
+                  )
+                  .map((u) => {
+                    const legacyHint = u.legacy_names_for_search
+                      .filter((n) => n !== u.name)
+                      .join(", ");
+                    return (
+                      <option key={u.id} value={u.id}>
+                        {u.name}
+                        {legacyHint ? ` (${legacyHint})` : ""}
+                      </option>
+                    );
+                  })}
+              </select>
+              <button
+                type="button"
+                className={`filter-chip ${showDirectory ? "active" : ""}`}
+                onClick={() => setShowDirectory((v) => !v)}
+              >
+                <Building2 size={13} /> {tr("provincesDirectory")}
+              </button>
+            </div>
           </div>
           <div className="filter-row">
             {[
               { id: "Tất cả", label: tr("all") },
-              ...categories
-                .slice(0, 5)
-                .map((c) => ({ id: c.id, label: categoryName(c.id, tr) })),
+              { id: "Di sản", label: categoryName("Di sản", tr) },
+              { id: "Thiên nhiên", label: tr("nature") },
+              { id: "Văn hóa & Cộng đồng", label: tr("cultureCommunity") },
+              { id: "Làng nghề", label: categoryName("Làng nghề", tr) },
+              { id: "Ẩm thực", label: categoryName("Ẩm thực", tr) },
             ].map((f) => (
               <button
                 key={f.id}
@@ -957,6 +1142,46 @@ export default function AppShell() {
               </button>
             ))}
           </div>
+          {showDirectory && (
+            <section className="content" style={{ paddingTop: 4 }}>
+              <div className="province-grid">
+                {filteredUnits.map((unit) => {
+                  const approvedCount = approvedDestinations.filter(
+                    (p) => p.province_id === unit.id,
+                  ).length;
+                  const active = provinceFilter === unit.id;
+                  return (
+                    <button
+                      type="button"
+                      key={unit.id}
+                      className={`province-card ${active ? "active" : ""}`}
+                      onClick={() => {
+                        setProvinceFilter(active ? "all" : unit.id);
+                      }}
+                    >
+                      <div className="province-card-head">
+                        <span className="tag">{unit.region}</span>
+                        <small>{unit.id}</small>
+                      </div>
+                      <strong>{unit.name}</strong>
+                      <small className="subtle">
+                        {tr("legacyNamesLabel")}:{" "}
+                        {unit.legacy_names_for_search.join(", ")}
+                      </small>
+                      <span
+                        className={`tag ${approvedCount > 0 ? "green" : "gold"}`}
+                        style={{ marginTop: 6 }}
+                      >
+                        {approvedCount > 0
+                          ? `${approvedCount} ${tr("approvedCountSuffix")}`
+                          : tr("draftStatusLabel")}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
           {visiblePlaces.length ? (
             <div className="list-stack">
               {visiblePlaces.map((p) => (
@@ -973,7 +1198,13 @@ export default function AppShell() {
               ))}
             </div>
           ) : (
-            <Empty text={tr("emptySearch")} />
+            <Empty
+              text={
+                provinceFilter !== "all"
+                  ? tr("noApprovedInProvince")
+                  : tr("emptySearch")
+              }
+            />
           )}
           <div className="notice">
             {tr("location")} ·{" "}
@@ -998,7 +1229,13 @@ export default function AppShell() {
               gap: 8,
             }}
           >
-            <span>{position ? tr("locationFound") : tr("mapDefaultArea")}</span>
+            <span>
+              {position
+                ? tr("locationFound")
+                : manualProvinceId !== "all"
+                  ? `${tr("manualLocationActive")}: ${allUnits.find((u) => u.id === manualProvinceId)?.name ?? ""}`
+                  : tr("mapDefaultArea")}
+            </span>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span>{tr("searchRadius")}</span>
               <select
@@ -1020,20 +1257,110 @@ export default function AppShell() {
                 ))}
               </select>
             </label>
-            <button
-              className="btn-secondary"
-              onClick={locate}
-              disabled={locating}
-            >
-              <LocateFixed size={14} />
-              {locating ? "…" : tr("enableLocation")}
-            </button>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <button
+                className="btn-secondary"
+                onClick={locate}
+                disabled={locating}
+              >
+                <LocateFixed size={14} />
+                {locating ? "…" : tr("enableLocation")}
+              </button>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => setManualPickerOpen((v) => !v)}
+              >
+                <Building2 size={14} /> {tr("manualLocationTitle")}
+              </button>
+            </div>
           </div>
+          {(locationDenied || manualPickerOpen) && (
+            <div className="profile-panel manual-location-box">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
+                <div>
+                  <h3 style={{ margin: 0 }}>{tr("manualLocationTitle")}</h3>
+                  <p className="subtle" style={{ margin: "3px 0 0" }}>
+                    {tr("manualLocationSub")}
+                  </p>
+                </div>
+                {manualProvinceId !== "all" && (
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() => {
+                      setManualProvinceId("all");
+                      setManualPlaceId("");
+                    }}
+                  >
+                    {tr("clearManualLocation")}
+                  </button>
+                )}
+              </div>
+              <div className="geo-filter-bar" style={{ marginTop: 10 }}>
+                <select
+                  aria-label={`${tr("manualLocationTitle")} - ${tr("provinceLabel")}`}
+                  value={manualProvinceId}
+                  onChange={(e) => {
+                    setManualProvinceId(e.target.value);
+                    setManualPlaceId("");
+                    if (position) setPosition(null);
+                  }}
+                >
+                  <option value="all">{tr("allProvinces")}</option>
+                  {allUnits.map((u) => {
+                    const legacyHint = u.legacy_names_for_search
+                      .filter((n) => n !== u.name)
+                      .join(", ");
+                    return (
+                      <option key={u.id} value={u.id}>
+                        {u.name}
+                        {legacyHint ? ` (${legacyHint})` : ""}
+                      </option>
+                    );
+                  })}
+                </select>
+                {manualProvinceId !== "all" && (
+                  <select
+                    aria-label={`${tr("manualLocationTitle")} - ${tr("details")}`}
+                    value={manualPlaceId}
+                    onChange={(e) => setManualPlaceId(e.target.value)}
+                  >
+                    <option value="">
+                      {approvedDestinations.some(
+                        (p) => p.province_id === manualProvinceId,
+                      )
+                        ? tr("all")
+                        : tr("noApprovedInProvince")}
+                    </option>
+                    {approvedDestinations
+                      .filter((p) => p.province_id === manualProvinceId)
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </select>
+                )}
+              </div>
+            </div>
+          )}
           <MapPanel
             places={mapPlaces}
             userPosition={position}
+            centerOverride={manualCenterOverride}
             onPlace={(id) =>
-              setSelected(places.find((p) => p.id === id) ?? null)
+              setSelected(
+                approvedDestinations.find((p) => p.id === id) ?? null,
+              )
             }
             label={tr("details")}
             categoryLabel={(type) => categoryName(type, tr)}
@@ -1054,7 +1381,13 @@ export default function AppShell() {
               ))}
             </div>
           ) : (
-            <Empty text={tr("emptySearch")} />
+            <Empty
+              text={
+                manualProvinceId !== "all"
+                  ? tr("noApprovedInProvince")
+                  : tr("emptySearch")
+              }
+            />
           )}
         </>
       );
@@ -1140,7 +1473,9 @@ export default function AppShell() {
       );
     if (page === "business" || page === "admin") {
       const allowed =
-        page === "business" || (page === "admin" && roles.includes("admin"));
+        page === "business" ||
+        (page === "admin" &&
+          (roles.includes("admin") || roles.includes("editor")));
       if (!authReady) return <div className="empty-state">?</div>;
       if (!session || !allowed)
         return (
@@ -1441,61 +1776,70 @@ export default function AppShell() {
       return (
         <>
           <PageHead
-            title="Marketplace administration"
-            subtitle="Review businesses, stores and products."
+            title={tr("adminDestinationsTitle")}
+            subtitle={tr("adminDestinationsSub")}
           />
-          {(["businesses", "stores", "products"] as const).map((kind) => (
-            <section
-              className="profile-panel"
-              key={kind}
-              style={{ marginTop: 14 }}
-            >
-              <h3>Pending {kind}</h3>
-              {(adminQueue[kind] ?? []).map((item) => (
-                <div className="cart-row" key={item.id}>
-                  <div className="cart-row-info">
-                    <b>
-                      {item.display_name ??
-                        item.name ??
-                        item.legal_name ??
-                        item.id}
-                    </b>
-                    <small>{item.id}</small>
-                  </div>
-                  <button
-                    className="btn-outline"
-                    onClick={() =>
-                      reviewListing(
-                        (kind === "businesses"
-                          ? "business"
-                          : kind.slice(0, -1)) as
-                          "business" | "store" | "product",
-                        item.id,
-                        false,
-                      )
-                    }
-                  >
-                    Reject
-                  </button>
-                  <button
-                    className="btn-primary"
-                    onClick={() =>
-                      reviewListing(
-                        (kind === "businesses"
-                          ? "business"
-                          : kind.slice(0, -1)) as
-                          "business" | "store" | "product",
-                        item.id,
-                        true,
-                      )
-                    }
-                  >
-                    Approve
-                  </button>
-                </div>
+          <AdminDestinationsPanel onToast={tell} />
+          {roles.includes("admin") && (
+            <>
+              <PageHead
+                title="Marketplace administration"
+                subtitle="Review businesses, stores and products."
+              />
+              {(["businesses", "stores", "products"] as const).map((kind) => (
+                <section
+                  className="profile-panel"
+                  key={kind}
+                  style={{ marginTop: 14 }}
+                >
+                  <h3>Pending {kind}</h3>
+                  {(adminQueue[kind] ?? []).map((item) => (
+                    <div className="cart-row" key={item.id}>
+                      <div className="cart-row-info">
+                        <b>
+                          {item.display_name ??
+                            item.name ??
+                            item.legal_name ??
+                            item.id}
+                        </b>
+                        <small>{item.id}</small>
+                      </div>
+                      <button
+                        className="btn-outline"
+                        onClick={() =>
+                          reviewListing(
+                            (kind === "businesses"
+                              ? "business"
+                              : kind.slice(0, -1)) as
+                              "business" | "store" | "product",
+                            item.id,
+                            false,
+                          )
+                        }
+                      >
+                        Reject
+                      </button>
+                      <button
+                        className="btn-primary"
+                        onClick={() =>
+                          reviewListing(
+                            (kind === "businesses"
+                              ? "business"
+                              : kind.slice(0, -1)) as
+                              "business" | "store" | "product",
+                            item.id,
+                            true,
+                          )
+                        }
+                      >
+                        Approve
+                      </button>
+                    </div>
+                  ))}
+                </section>
               ))}
-            </section>
-          ))}
+            </>
+          )}
         </>
       );
     }
@@ -1586,7 +1930,7 @@ export default function AppShell() {
                   {tr("dashboard")}
                 </button>
               )}
-              {roles.includes("admin") && (
+              {(roles.includes("admin") || roles.includes("editor")) && (
                 <button className="btn-outline" onClick={() => go("admin")}>
                   <LayoutDashboard size={15} />
                   {tr("admin")}
@@ -1680,6 +2024,7 @@ export default function AppShell() {
     admin: "admin",
   };
   const nav: Page[] = ["home", "explore", "map", "events", "account"];
+  const navIndex = nav.indexOf(page);
   return (
     <div className="app-frame" data-ready={authReady ? "true" : "false"}>
       <header className="app-header">
@@ -1687,9 +2032,19 @@ export default function AppShell() {
           className="brand"
           style={{ border: 0, background: "transparent", padding: 0 }}
           onClick={() => go("home")}
+          aria-label="Chạm Việt"
         >
-          <span className="brand-mark">❋</span>
-          <span>
+          <span className="brand-logo-wrap">
+            <Image
+              src="/cham_viet_emblem.svg"
+              alt="Chạm Việt"
+              width={54}
+              height={54}
+              priority
+              className="brand-logo"
+            />
+          </span>
+          <span className="brand-text">
             <span className="brand-name">CHẠM VIỆT</span>
             <span className="brand-tagline">{tr("slogan")}</span>
           </span>
@@ -1699,8 +2054,9 @@ export default function AppShell() {
             className="language-button"
             onClick={() => setLangOpen((v) => !v)}
             aria-label={tr("language")}
+            aria-expanded={langOpen}
           >
-            <Languages size={14} />
+            <span className="language-flag">{languageFlags[locale]}</span>
             {locale.toUpperCase()}
           </button>
           <button
@@ -1713,10 +2069,13 @@ export default function AppShell() {
           </button>
         </div>
         {langOpen && (
-          <div className="language-menu">
+          <div className="language-menu" role="menu">
+            <span className="language-menu-title">{tr("language")}</span>
             {(Object.keys(languageNames) as Locale[]).map((l) => (
               <button
                 key={l}
+                role="menuitem"
+                className={`language-option ${locale === l ? "active" : ""}`}
                 onClick={() => {
                   setLocale(l);
                   try {
@@ -1725,8 +2084,9 @@ export default function AppShell() {
                   setLangOpen(false);
                 }}
               >
-                <span>{languageNames[l]}</span>
-                {locale === l && <span>✓</span>}
+                <span className="language-option-flag">{languageFlags[l]}</span>
+                <span className="language-option-name">{languageNames[l]}</span>
+                {locale === l && <span className="language-check">✓</span>}
               </button>
             ))}
           </div>
@@ -1736,6 +2096,15 @@ export default function AppShell() {
         {pageContent()}
       </main>
       <nav className="bottom-nav" aria-label={tr("navLabel")}>
+        <span
+          className="nav-indicator"
+          aria-hidden="true"
+          style={{
+            width: `calc((100% - 20px) / ${nav.length})`,
+            transform: `translateX(${Math.max(navIndex, 0) * 100}%)`,
+            opacity: navIndex < 0 ? 0 : 1,
+          }}
+        />
         {nav.map((p, i) => {
           const Icon = [Home, Compass, MapIcon, CalendarDays, UserRound][i];
           return (
@@ -1744,7 +2113,9 @@ export default function AppShell() {
               className={`nav-button ${page === p ? "active" : ""}`}
               onClick={() => go(p)}
             >
-              <Icon />
+              <span className="nav-icon">
+                <Icon />
+              </span>
               {p === "account" && cartCount > 0 ? (
                 <span>
                   {tr(titles[p])} · {cartCount}
@@ -1905,19 +2276,19 @@ export default function AppShell() {
             <QRCodeSVG
               value={
                 typeof window !== "undefined"
-                  ? `${window.location.origin}/?place=${qrPlace?.id ?? places[0].id}`
+                  ? `${window.location.origin}/?place=${qrPlace?.id ?? approvedDestinations[0]?.id ?? "imperial-city"}`
                   : "/"
               }
               size={190}
               level="H"
             />
-            <b>{qrPlace?.name ?? places[0].name}</b>
+            <b>{qrPlace?.name ?? approvedDestinations[0]?.name ?? "Chạm Việt"}</b>
             <span className="subtle">{tr("qrText")}</span>
             <button
               className="btn-outline"
               onClick={() =>
                 share(
-                  `${window.location.origin}/?place=${qrPlace?.id ?? places[0].id}`,
+                  `${window.location.origin}/?place=${qrPlace?.id ?? approvedDestinations[0]?.id ?? "imperial-city"}`,
                 )
               }
             >
@@ -1958,6 +2329,8 @@ function categoryName(value: string, t: (s: string) => string) {
     "Cửa hàng": "shop",
     "Lễ hội": "festival",
     "Triển lãm": "exhibition",
+    "Thiên nhiên": "nature",
+    "Văn hóa & Cộng đồng": "cultureCommunity",
   };
   return t(keys[value] ?? value);
 }
@@ -2020,7 +2393,7 @@ function PlaceCard({
   distance,
   t,
 }: {
-  p: Place;
+  p: DestinationProfile;
   locale: Locale;
   onOpen: () => void;
   onFavorite: () => void;
@@ -2028,35 +2401,36 @@ function PlaceCard({
   distance: string;
   t: (s: string) => string;
 }) {
+  const resolvedName = resolveDestinationField(locale, p, "name");
+  const resolvedDesc = resolveDestinationField(locale, p, "description");
+  const coverUrl = p.image_urls[0] ?? null;
   return (
     <article className="place-card">
-      <button
-        onClick={onOpen}
-        style={{
-          border: 0,
-          padding: 0,
-          width: "100%",
-          background: "none",
-          textAlign: "left",
-        }}
-      >
-        <Image
-          className="place-image"
-          src={p.image}
-          alt={p.name}
-          width={380}
-          height={246}
-          unoptimized
-        />
+      <button className="card-media" onClick={onOpen}>
+        {coverUrl ? (
+          <Image
+            className="place-image"
+            src={coverUrl}
+            alt={resolvedName.text ?? p.name}
+            width={380}
+            height={246}
+            unoptimized
+          />
+        ) : (
+          <div className="place-image place-no-image">
+            <span>{p.province_name}</span>
+          </div>
+        )}
       </button>
       <div className="place-info">
         <span className="tag">{categoryName(p.type, t)}</span>
-        <h3>{p.name}</h3>
-        <p>{placeText(locale, p.id, "description", p.description)}</p>
+        <h3>{resolvedName.text ?? p.name}</h3>
+        <small className="subtle" style={{ display: "block", marginBottom: 4 }}>
+          {p.province_name} · {p.region}
+        </small>
+        <p>{resolvedDesc.text ?? p.short_description}</p>
         <div className="card-foot">
-          <span>
-            {p.rating === "—" ? distance : `★ ${p.rating} · ${distance}`}
-          </span>
+          <span>{distance}</span>
           <button
             className="icon-action"
             onClick={onFavorite}
@@ -2078,7 +2452,7 @@ function PlaceRow({
   distance,
   t,
 }: {
-  p: Place;
+  p: DestinationProfile;
   locale: Locale;
   onOpen: () => void;
   onFavorite: () => void;
@@ -2086,24 +2460,33 @@ function PlaceRow({
   distance: string;
   t: (s: string) => string;
 }) {
+  const resolvedName = resolveDestinationField(locale, p, "name");
+  const resolvedDesc = resolveDestinationField(locale, p, "description");
+  const coverUrl = p.image_urls[0] ?? null;
   return (
     <article className="list-card">
-      <button
-        onClick={onOpen}
-        style={{ border: 0, padding: 0, background: "none" }}
-      >
-        <Image
-          src={p.image}
-          alt={p.name}
-          width={228}
-          height={244}
-          unoptimized
-        />
+      <button className="card-media" onClick={onOpen}>
+        {coverUrl ? (
+          <Image
+            src={coverUrl}
+            alt={resolvedName.text ?? p.name}
+            width={228}
+            height={244}
+            unoptimized
+          />
+        ) : (
+          <div className="list-card-no-image">
+            <span>{p.province_name}</span>
+          </div>
+        )}
       </button>
       <div className="list-card-content">
-        <span className="tag">{categoryName(p.type, t)}</span>
-        <h3>{p.name}</h3>
-        <p>{placeText(locale, p.id, "description", p.description)}</p>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <span className="tag">{categoryName(p.type, t)}</span>
+          <span className="tag gold">{p.province_name}</span>
+        </div>
+        <h3>{resolvedName.text ?? p.name}</h3>
+        <p>{resolvedDesc.text ?? p.short_description}</p>
         <div className="card-foot">
           <span>
             <MapPin size={11} /> {distance}
@@ -2183,34 +2566,39 @@ function EventList({
 }) {
   return (
     <div className="event-list">
-      {events.map((e) => (
-        <article key={e.id} className="event-card">
-          <Image
-            src={e.image}
-            alt={eventText(locale, e.id, "name", e.name)}
-            width={230}
-            height={278}
-            unoptimized
-          />
-          <div style={{ minWidth: 0 }}>
-            <span className={`tag ${e.verified ? "green" : "gold"}`}>
-              {e.verified ? t(e.status) : t("verified")}
-            </span>
-            <h3>{eventText(locale, e.id, "name", e.name)}</h3>
-            <p>
-              <CalendarDays size={11} />{" "}
-              {eventText(locale, e.id, "date", e.date)}
-            </p>
-            <p>
-              <MapPin size={11} /> {eventText(locale, e.id, "venue", e.venue)}
-            </p>
-            <p>{eventText(locale, e.id, "description", e.description)}</p>
-            <button className="link-button" onClick={() => onOpen(e)}>
-              {t("details")} <ChevronRight size={13} />
-            </button>
-          </div>
-        </article>
-      ))}
+      {events.map((e) => {
+        const status = eventStatus(e);
+        const badgeClass =
+          status === "ongoing" ? "green" : status === "upcoming" ? "gold" : "";
+        return (
+          <article key={e.id} className="event-card">
+            <Image
+              src={e.image}
+              alt={eventText(locale, e.id, "name", e.name)}
+              width={230}
+              height={278}
+              unoptimized
+            />
+            <div style={{ minWidth: 0 }}>
+              <span className={`tag ${badgeClass}`}>
+                {status === "ongoing" && <span className="live-dot" />}
+                {t(status)}
+              </span>
+              <h3>{eventText(locale, e.id, "name", e.name)}</h3>
+              <p>
+                <CalendarDays size={11} /> {eventWhen(e)}
+              </p>
+              <p>
+                <MapPin size={11} /> {eventText(locale, e.id, "venue", e.venue)}
+              </p>
+              <p>{eventText(locale, e.id, "description", e.description)}</p>
+              <button className="link-button" onClick={() => onOpen(e)}>
+                {t("details")} <ChevronRight size={13} />
+              </button>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -2240,18 +2628,32 @@ function EventModal({
         style={{ width: "100%", height: 210, objectFit: "cover" }}
       />
       <div style={{ padding: "16px 18px 20px" }}>
-        <span className="tag gold">{t("verified")}</span>
+        <span
+          className={`tag ${
+            eventStatus(event) === "ongoing"
+              ? "green"
+              : eventStatus(event) === "upcoming"
+                ? "gold"
+                : ""
+          }`}
+        >
+          {eventStatus(event) === "ongoing" && <span className="live-dot" />}
+          {t(eventStatus(event))}
+        </span>
         <p className="subtle">
-          <CalendarDays size={13} />{" "}
-          {eventText(locale, event.id, "date", event.date)}
+          <CalendarDays size={13} /> {eventWhen(event)}
         </p>
         <p className="subtle">
           <MapPin size={13} />{" "}
           {eventText(locale, event.id, "venue", event.venue)}
         </p>
+        <p className="subtle">
+          <Navigation size={13} /> {event.address}
+        </p>
         <p style={{ fontSize: 12, lineHeight: 1.7 }}>
           {eventText(locale, event.id, "description", event.description)}
         </p>
+        {!event.verified && <div className="notice">{t("verified")}</div>}
         <div className="notice">{t("eventNotBookable")}</div>
       </div>
     </Modal>
@@ -2301,7 +2703,7 @@ function PlaceModal({
   planned,
   t,
 }: {
-  p: Place;
+  p: DestinationProfile;
   locale: Locale;
   onClose: () => void;
   onFavorite: () => void;
@@ -2312,37 +2714,113 @@ function PlaceModal({
   planned: boolean;
   t: (s: string) => string;
 }) {
-  const address = placeText(locale, p.id, "address", p.address),
-    desc = placeText(locale, p.id, "description", p.description),
-    story = placeText(locale, p.id, "story", p.story);
+  const resolvedName = resolveDestinationField(locale, p, "name");
+  const resolvedDesc = resolveDestinationField(locale, p, "description");
+  const resolvedStory = resolveDestinationField(locale, p, "story");
+  const resolvedAddress = resolveDestinationField(locale, p, "address");
+  const hasVerifiedCoords =
+    p.coordinates_status === "verified" &&
+    p.latitude !== null &&
+    p.longitude !== null;
+  const coverUrl = p.image_urls[0] ?? null;
+  const legacyHint = p.legacy_names_for_search
+    .filter((n) => n !== p.province_name)
+    .join(", ");
+
   return (
-    <Modal title={p.name} closeLabel={t("close")} onClose={onClose}>
-      <Image
-        src={p.image}
-        alt={p.name}
-        width={900}
-        height={500}
-        unoptimized
-        style={{ width: "100%", height: 220, objectFit: "cover" }}
-      />
+    <Modal
+      title={resolvedName.text ?? p.name}
+      closeLabel={t("close")}
+      onClose={onClose}
+    >
+      {coverUrl ? (
+        <Image
+          src={coverUrl}
+          alt={resolvedName.text ?? p.name}
+          width={900}
+          height={500}
+          unoptimized
+          style={{ width: "100%", height: 220, objectFit: "cover" }}
+        />
+      ) : (
+        <div className="modal-no-image">
+          <span>{p.province_name} · {p.region}</span>
+          <small>{t("notUpdated")}</small>
+        </div>
+      )}
       <div style={{ padding: "15px 18px 19px" }}>
-        <span className="tag">{categoryName(p.type, t)}</span>
-        <p style={{ fontSize: 12, lineHeight: 1.7 }}>{desc}</p>
-        <h3 style={{ fontSize: 13 }}>{t("story")}</h3>
-        <p className="subtle">{story}</p>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+          <span className="tag">{p.category || categoryName(p.type, t)}</span>
+          <span className="tag gold">{p.province_name}</span>
+          <span className="tag">{p.region}</span>
+        </div>
+        {legacyHint && (
+          <p className="subtle" style={{ marginTop: 0 }}>
+            <Building2 size={12} /> {t("legacyNamesLabel")}: {legacyHint}
+          </p>
+        )}
+        {(resolvedName.pending || resolvedDesc.pending) && (
+          <div className="notice" style={{ margin: "8px 0" }}>
+            <Globe size={12} /> {t("translationPendingNotice")}
+          </div>
+        )}
+        <p style={{ fontSize: 12, lineHeight: 1.7 }}>
+          {resolvedDesc.text ?? p.short_description}
+        </p>
+        {resolvedStory.text && (
+          <>
+            <h3 style={{ fontSize: 13 }}>{t("story")}</h3>
+            <p className="subtle">{resolvedStory.text}</p>
+          </>
+        )}
+        {p.experiences.length > 0 && (
+          <>
+            <h3 style={{ fontSize: 13 }}>{t("experiencesLabel")}</h3>
+            <p className="subtle">{p.experiences.join(" · ")}</p>
+          </>
+        )}
+        {p.nearby_shops.length > 0 && (
+          <p className="subtle">
+            <Store size={12} /> {t("nearbyShopsLabel")}:{" "}
+            {p.nearby_shops.join(", ")}
+          </p>
+        )}
+        {p.nearby_events.length > 0 && (
+          <p className="subtle">
+            <CalendarDays size={12} /> {t("nearbyEventsLabel")}:{" "}
+            {p.nearby_events.join(", ")}
+          </p>
+        )}
         <p className="subtle">
-          <MapPin size={12} /> {t("address")}: {address}
+          <MapPin size={12} /> {t("address")}:{" "}
+          {resolvedAddress.text ?? t("notUpdated")}
         </p>
         <p className="subtle">
           <Clock3 size={12} /> {t("hours")}:{" "}
-          {placeText(locale, p.id, "hours", p.hours)}
+          {p.opening_hours ?? t("notUpdated")}
         </p>
         <p className="subtle">
           <Ticket size={12} /> {t("price")}:{" "}
-          {placeText(locale, p.id, "price", p.price)}
+          {p.ticket_price ?? t("notUpdated")}
         </p>
+        {p.official_website && (
+          <p className="subtle">
+            <Globe size={12} /> {t("websiteLabel")}:{" "}
+            <a href={p.official_website} target="_blank" rel="noreferrer">
+              {p.official_website}
+            </a>
+          </p>
+        )}
+        {p.phone && (
+          <p className="subtle">
+            <Phone size={12} /> {t("phoneLabel")}: {p.phone}
+          </p>
+        )}
         <p className="subtle">
-          <Navigation size={12} /> {distance}
+          <Navigation size={12} /> {distance} ·{" "}
+          {hasVerifiedCoords
+            ? t("coordsVerifiedBadge")
+            : t("coordsPendingBadge")}
         </p>
         <div
           style={{
@@ -2352,10 +2830,10 @@ function PlaceModal({
             marginTop: 14,
           }}
         >
-          {p.locationVerified ? (
+          {hasVerifiedCoords ? (
             <a
               className="btn-primary"
-              href={`https://www.openstreetmap.org/directions?from=&to=${p.lat}%2C${p.lng}`}
+              href={`https://www.openstreetmap.org/directions?from=&to=${p.latitude}%2C${p.longitude}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -2407,7 +2885,15 @@ function AuthPage({
   const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   return (
     <div className="auth-wrap">
-      <div className="auth-mark">❋</div>
+      <div className="auth-mark">
+        <Image
+          src="/cham_viet_emblem.svg"
+          alt="Chạm Việt"
+          width={76}
+          height={76}
+          priority
+        />
+      </div>
       <h1>
         {mode === "signin"
           ? t("signIn")
@@ -2418,6 +2904,53 @@ function AuthPage({
       <p className="subtle">
         {mode === "reset" ? t("resetHelp") : t("loginText")}
       </p>
+      <div className="oauth-stack">
+        <a className="btn-oauth" href="/api/auth/oauth?provider=google">
+          <svg
+            className="oauth-logo"
+            width="18"
+            height="18"
+            viewBox="0 0 48 48"
+            aria-hidden="true"
+          >
+            <path
+              fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+            />
+            <path
+              fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.17 7.09-10.32 7.09-17.65z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+            />
+          </svg>{" "}
+          {t("continueWithGoogle")}
+        </a>
+        <a className="btn-oauth" href="/api/auth/oauth?provider=facebook">
+          <svg
+            className="oauth-logo"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              fill="#1877F2"
+              d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.887v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"
+            />
+          </svg>{" "}
+          {t("continueWithFacebook")}
+        </a>
+        <div className="oauth-divider">
+          <span>{t("orDivider")}</span>
+        </div>
+      </div>
       <form
         className="form-stack"
         onSubmit={(e) => {

@@ -6,6 +6,13 @@ export const languageNames: Record<Locale, string> = {
   ja: "日本語",
   zh: "简体中文",
 };
+export const languageFlags: Record<Locale, string> = {
+  vi: "🇻🇳",
+  en: "🇬🇧",
+  ko: "🇰🇷",
+  ja: "🇯🇵",
+  zh: "🇨🇳",
+};
 export const detectedLocale = (): Locale => {
   if (typeof navigator === "undefined") return "vi";
   const l = navigator.language.toLowerCase();
@@ -35,6 +42,11 @@ const words: Record<Locale, Record<string, string>> = {
     nearby: "Điểm đến quanh bạn",
     seeAll: "Xem tất cả",
     featured: "Di sản nổi bật",
+    featureTitle1: "Huế — miền di sản",
+    featureTitle2: "bên dòng Hương",
+    featureDesc: "Đi qua lịch sử, chạm vào đời sống hôm nay.",
+    mapTitle1: "Khám phá xung quanh",
+    mapTitle2: "theo nhịp của riêng bạn",
     culture: "Văn hóa & trải nghiệm",
     products: "Đặc sản & thủ công",
     eventsTitle: "Sự kiện & triển lãm",
@@ -139,6 +151,11 @@ const words: Record<Locale, Record<string, string>> = {
     nearby: "Places around you",
     seeAll: "See all",
     featured: "Featured heritage",
+    featureTitle1: "Huế — a heritage region",
+    featureTitle2: "by the Perfume River",
+    featureDesc: "Walk through history, touch life today.",
+    mapTitle1: "Explore around you",
+    mapTitle2: "at your own pace",
     culture: "Culture & experiences",
     products: "Local goods & crafts",
     eventsTitle: "Events & exhibitions",
@@ -232,6 +249,11 @@ const words: Record<Locale, Record<string, string>> = {
     nearby: "주변 명소",
     seeAll: "모두 보기",
     featured: "주요 유산",
+    featureTitle1: "후에 — 유산의 지역",
+    featureTitle2: "향하 강변에서",
+    featureDesc: "역사를 거닐며 오늘의 삶을 만나보세요.",
+    mapTitle1: "주변을 탐험하세요",
+    mapTitle2: "당신의 속도에 맞춰",
     culture: "문화와 체험",
     products: "지역 특산품과 공예",
     eventsTitle: "행사 및 전시",
@@ -321,6 +343,11 @@ const words: Record<Locale, Record<string, string>> = {
     nearby: "近くのスポット",
     seeAll: "すべて見る",
     featured: "注目の遺産",
+    featureTitle1: "フエ — 遺産の地域",
+    featureTitle2: "パフューム川のほとりで",
+    featureDesc: "歴史を歩き、今日の暮らしに触れる。",
+    mapTitle1: "周辺を探索",
+    mapTitle2: "自分のペースで",
     culture: "文化と体験",
     products: "特産品と工芸品",
     eventsTitle: "イベントと展示",
@@ -409,6 +436,11 @@ const words: Record<Locale, Record<string, string>> = {
     nearby: "附近地点",
     seeAll: "查看全部",
     featured: "精选遗产",
+    featureTitle1: "顺化 — 遗产之地",
+    featureTitle2: "香江之畔",
+    featureDesc: "走过历史，触碰今日生活。",
+    mapTitle1: "探索周边",
+    mapTitle2: "按你的节奏",
     culture: "文化与体验",
     products: "地方特产与手工艺",
     eventsTitle: "活动与展览",
@@ -887,60 +919,116 @@ const eventContent: Record<
   vi: {},
   en: {
     "ao-dai-festival": {
-      name: "Huế áo dài festival",
+      name: "Huế Ao Dai Festival",
       venue: "Huế Imperial City",
-      date: "Schedule to be announced",
+      date: "",
       description:
-        "Illustrative event listing. Dates and organizer have not been verified.",
+        "Ao dai, heritage and traditional rituals within the Huế Festival. Dates may change yearly.",
     },
-    "vietnam-fair": {
-      name: "Vietnam specialties fair",
-      venue: "Venue unverified",
-      date: "Schedule to be announced",
+    "thien-mu-festival": {
+      name: "Thiên Mụ Pagoda Festival",
+      venue: "Thiên Mụ Pagoda",
+      date: "",
       description:
-        "Illustrative event listing. Dates, venue, and organizer have not been verified.",
+        "Buddha's birthday ceremony (15th of the 7th lunar month) with a procession and traditional rites by the Perfume River.",
+    },
+    "cau-ngu": {
+      name: "Cầu Ngư Festival",
+      venue: "Thuận An coast",
+      date: "",
+      description:
+        "A fishing community festival praying for a safe catch, held on the 12th–14th of the 1st lunar month.",
+    },
+    "trung-thu": {
+      name: "Huế Mid-Autumn Festival",
+      venue: "Nguyễn Đình Chiểu walking street",
+      date: "",
+      description:
+        "Lantern parades, lion dances and Mid-Autumn activities. Held on the 15th of the 8th lunar month.",
     },
   },
   ko: {
     "ao-dai-festival": {
       name: "후에 아오자이 축제",
       venue: "후에 황성",
-      date: "일정 추후 공지",
-      description: "예시 행사입니다. 날짜와 주최자는 확인되지 않았습니다.",
+      date: "",
+      description:
+        "아오자이, 유산, 전통 의례가 후에 축제 기간에 펼쳐집니다. 날짜는 해마다 바뀔 수 있습니다.",
     },
-    "vietnam-fair": {
-      name: "베트남 특산품 박람회",
-      venue: "장소 미확인",
-      date: "일정 추후 공지",
-      description: "예시 행사입니다. 날짜, 장소, 주최자는 확인되지 않았습니다.",
+    "thien-mu-festival": {
+      name: "티엔무 사원 축제",
+      venue: "티엔무 사원",
+      date: "",
+      description:
+        "음력 7월 15일 부처님 오신 날 기념 법회와 전통 의식이 향하 강변에서 열립니다.",
+    },
+    "cau-ngu": {
+      name: "까우응우 축제",
+      venue: "투언안 해안",
+      date: "",
+      description:
+        "어민들의 안전한 어획을 기원하는 축제로 음력 1월 12–14일에 열립니다.",
+    },
+    "trung-thu": {
+      name: "후에 중추절 축제",
+      venue: "응우옌딘찌에우 보행자 거리",
+      date: "",
+      description:
+        "등불 행렬, 사자춤 등 중추절 활동. 음력 8월 15일에 열립니다.",
     },
   },
   ja: {
     "ao-dai-festival": {
       name: "フエ・アオザイ祭り",
       venue: "フエ王宮",
-      date: "日程未定",
-      description: "イベント例です。開催日と主催者は未確認です。",
+      date: "",
+      description:
+        "アオザイ、遺産、伝統儀式がフエ祭りの期間中に開催。日程は年により変わります。",
     },
-    "vietnam-fair": {
-      name: "ベトナム特産品フェア",
-      venue: "会場未確認",
-      date: "日程未定",
-      description: "イベント例です。開催日、会場、主催者は未確認です。",
+    "thien-mu-festival": {
+      name: "ティエン・ムー寺祭り",
+      venue: "ティエン・ムー寺",
+      date: "",
+      description:
+        "旧暦7月15日の仏誕に、香水川のほとりで仏の行列と伝統儀式が行われます。",
+    },
+    "cau-ngu": {
+      name: "カウ・グー祭り",
+      venue: "トゥアンアン海岸",
+      date: "",
+      description: "漁師の安全な漁を祈願する祭り。旧暦1月12〜14日に開催。",
+    },
+    "trung-thu": {
+      name: "フエ中秋節",
+      venue: "グエン・ディン・チエウ遊歩道",
+      date: "",
+      description: "ランタン行列、獅子舞などの中秋活動。旧暦8月15日に開催。",
     },
   },
   zh: {
     "ao-dai-festival": {
       name: "顺化奥黛节",
       venue: "顺化皇城",
-      date: "日程待公布",
-      description: "活动示例，日期和主办方尚未核实。",
+      date: "",
+      description: "奥黛、遗产与传统仪式在顺化节期间举行。日期每年可能变动。",
     },
-    "vietnam-fair": {
-      name: "越南特产展销会",
-      venue: "地点未核实",
-      date: "日程待公布",
-      description: "活动示例，日期、地点和主办方尚未核实。",
+    "thien-mu-festival": {
+      name: "天母寺节",
+      venue: "天母寺",
+      date: "",
+      description: "农历七月十五佛诞，在香江畔举行迎佛与传统仪式。",
+    },
+    "cau-ngu": {
+      name: "渔翁节",
+      venue: "顺安海岸",
+      date: "",
+      description: "渔民祈求平安丰收的节日，农历正月十二至十四举行。",
+    },
+    "trung-thu": {
+      name: "顺化中秋节",
+      venue: "阮廷炤步行街",
+      date: "",
+      description: "灯笼游行、舞狮等中秋活动，农历八月十五举行。",
     },
   },
 };
@@ -964,6 +1052,9 @@ const extras: Record<Locale, Record<string, string>> = {
     resetHelp: "Nhập email để nhận liên kết đặt lại mật khẩu.",
     sendReset: "Gửi liên kết",
     forgotPassword: "Quên mật khẩu?",
+    continueWithGoogle: "Tiếp tục với Google",
+    continueWithFacebook: "Tiếp tục với Facebook",
+    orDivider: "hoặc",
     eventNotBookable: "Lịch chưa xác minh; hiện chưa thể đăng ký tham dự.",
     businessIntro: "Cổng quản lý dành cho cửa hàng và đơn vị tổ chức.",
     adminIntro: "Quản lý nội dung, đối tác và quyền truy cập.",
@@ -1007,6 +1098,9 @@ const extras: Record<Locale, Record<string, string>> = {
     resetHelp: "Enter your email to receive a password reset link.",
     sendReset: "Send reset link",
     forgotPassword: "Forgot password?",
+    continueWithGoogle: "Continue with Google",
+    continueWithFacebook: "Continue with Facebook",
+    orDivider: "or",
     eventNotBookable:
       "The schedule is unverified; registration is unavailable.",
     businessIntro: "Management portal for shops and event organizers.",
@@ -1050,6 +1144,9 @@ const extras: Record<Locale, Record<string, string>> = {
     resetHelp: "비밀번호 재설정 링크를 받을 이메일을 입력하세요.",
     sendReset: "재설정 링크 보내기",
     forgotPassword: "비밀번호를 잊으셨나요?",
+    continueWithGoogle: "Google로 계속하기",
+    continueWithFacebook: "Facebook으로 계속하기",
+    orDivider: "또는",
     eventNotBookable: "일정이 확인되지 않아 등록할 수 없습니다.",
     businessIntro: "상점 및 행사 주최자를 위한 관리 포털입니다.",
     adminIntro: "콘텐츠, 파트너 및 액세스를 관리합니다.",
@@ -1092,6 +1189,9 @@ const extras: Record<Locale, Record<string, string>> = {
     resetHelp: "再設定リンクを受け取るメールアドレスを入力してください。",
     sendReset: "リンクを送信",
     forgotPassword: "パスワードをお忘れですか？",
+    continueWithGoogle: "Google で続行",
+    continueWithFacebook: "Facebook で続行",
+    orDivider: "または",
     eventNotBookable: "日程未確認のため、参加登録はできません。",
     businessIntro: "店舗およびイベント主催者向けの管理ポータルです。",
     adminIntro: "コンテンツ、パートナー、アクセスを管理します。",
@@ -1135,6 +1235,9 @@ const extras: Record<Locale, Record<string, string>> = {
     resetHelp: "输入邮箱以接收密码重置链接。",
     sendReset: "发送重置链接",
     forgotPassword: "忘记密码？",
+    continueWithGoogle: "使用 Google 继续",
+    continueWithFacebook: "使用 Facebook 继续",
+    orDivider: "或",
     eventNotBookable: "活动日程尚未核实，暂不可报名。",
     businessIntro: "面向商店和活动组织者的管理门户。",
     adminIntro: "管理内容、合作伙伴和访问权限。",
@@ -1165,12 +1268,236 @@ const extras: Record<Locale, Record<string, string>> = {
   },
 };
 const specialTranslations: Record<Locale, Record<string, string>> = {
-  vi: { searchRadius: "Bán kính" },
-  en: { searchRadius: "Radius" },
-  ko: { searchRadius: "검색 반경" },
-  ja: { searchRadius: "検索範囲" },
-  zh: { searchRadius: "搜索半径" },
+  vi: {
+    searchRadius: "Bán kính",
+    regionLabel: "Vùng",
+    provinceLabel: "Tỉnh/Thành phố",
+    allRegions: "Tất cả 6 vùng",
+    allProvinces: "Tất cả 34 tỉnh/thành",
+    legacyNamesLabel: "Tên cũ tìm kiếm",
+    searchWithLegacy: "Tìm điểm đến, tỉnh hiện hành hoặc tên tỉnh cũ (vd: Thừa Thiên Huế, Quảng Nam)...",
+    provincesDirectory: "34 Tỉnh/Thành & 6 Vùng",
+    provincesDirectorySub: "Danh mục đơn vị hành chính sau sắp xếp năm 2025 và các hồ sơ đã xác minh.",
+    approvedCountSuffix: "điểm đến đã duyệt",
+    noApprovedInProvince: "Chưa có hồ sơ công khai đã duyệt tại địa phương này (các hồ sơ khởi tạo đang chờ xác minh).",
+    notUpdated: "Chưa cập nhật",
+    websiteLabel: "Trang web chính thức",
+    phoneLabel: "Điện thoại",
+    experiencesLabel: "Trải nghiệm gợi ý",
+    nearbyShopsLabel: "Cửa hàng gần đó",
+    nearbyEventsLabel: "Sự kiện gần đó",
+    coordsVerifiedBadge: "Tọa độ đã xác minh",
+    coordsPendingBadge: "Chưa cập nhật tọa độ",
+    translationPendingNotice: "Bản dịch cho ngôn ngữ này đang chờ biên tập/duyệt — đang hiển thị nội dung tiếng Việt gốc.",
+    draftStatusLabel: "Đang cập nhật/Chờ xác minh",
+    manualLocationTitle: "Chọn tỉnh/thành & địa điểm thủ công",
+    manualLocationSub: "Dùng khi chưa cấp quyền GPS hoặc khi muốn xem trước điểm đến theo tỉnh/thành.",
+    manualLocationActive: "Đang xem theo tỉnh/thành đã chọn thủ công",
+    clearManualLocation: "Xóa chọn thủ công",
+    nature: "Thiên nhiên",
+    cultureCommunity: "Văn hóa & Cộng đồng",
+    adminDestinationsTitle: "Quản lý hồ sơ điểm đến (34 tỉnh/thành)",
+    adminDestinationsSub: "Thêm, sửa, duyệt công khai, tải ảnh có bản quyền, nhập tọa độ xác minh và quản lý bản dịch EN/KO/JA/ZH-CN.",
+  },
+  en: {
+    searchRadius: "Radius",
+    regionLabel: "Region",
+    provinceLabel: "Province/City",
+    allRegions: "All 6 regions",
+    allProvinces: "All 34 provinces/cities",
+    legacyNamesLabel: "Legacy names for search",
+    searchWithLegacy: "Search destinations, current or legacy province names (e.g. Quảng Nam, Kiên Giang)...",
+    provincesDirectory: "34 Provinces & 6 Regions",
+    provincesDirectorySub: "Administrative units after the 2025 reorganization and verified destination profiles.",
+    approvedCountSuffix: "approved destinations",
+    noApprovedInProvince: "No approved public profiles yet in this province (seeded profiles are awaiting local verification).",
+    notUpdated: "Not updated yet",
+    websiteLabel: "Official website",
+    phoneLabel: "Phone",
+    experiencesLabel: "Suggested experiences",
+    nearbyShopsLabel: "Nearby shops",
+    nearbyEventsLabel: "Nearby events",
+    coordsVerifiedBadge: "Verified coordinates",
+    coordsPendingBadge: "Coordinates not updated",
+    translationPendingNotice: "Translation for this language is pending review — showing original Vietnamese content.",
+    draftStatusLabel: "Updating / Pending verification",
+    manualLocationTitle: "Select province & place manually",
+    manualLocationSub: "Available when GPS permission is denied or when browsing by province.",
+    manualLocationActive: "Browsing selected province manually",
+    clearManualLocation: "Clear manual selection",
+    nature: "Nature",
+    cultureCommunity: "Culture & Community",
+    adminDestinationsTitle: "Destination profiles administration (34 units)",
+    adminDestinationsSub: "Add, edit, approve profiles, upload copyrighted photos, set verified coordinates and manage EN/KO/JA/ZH-CN translations.",
+  },
+  ko: {
+    searchRadius: "검색 반경",
+    regionLabel: "권역",
+    provinceLabel: "성/시",
+    allRegions: "전체 6개 권역",
+    allProvinces: "전체 34개 성/시",
+    legacyNamesLabel: "구 행정구역 검색명",
+    searchWithLegacy: "목적지, 현행 또는 구 성/시 이름으로 검색...",
+    provincesDirectory: "34개 성/시 및 6개 권역",
+    provincesDirectorySub: "행정구역 개편 이후 단위 및 검증된 목적지 프로필.",
+    approvedCountSuffix: "승인된 목적지",
+    noApprovedInProvince: "이 지역에 승인된 공개 프로필이 아직 없습니다(현지 확인 대기 중).",
+    notUpdated: "미업데이트",
+    websiteLabel: "공식 웹사이트",
+    phoneLabel: "전화번호",
+    experiencesLabel: "추천 체험",
+    nearbyShopsLabel: "주변 상점",
+    nearbyEventsLabel: "주변 행사",
+    coordsVerifiedBadge: "좌표 확인됨",
+    coordsPendingBadge: "좌표 미업데이트",
+    translationPendingNotice: "이 언어 번역은 검수 대기 중입니다 — 베트남어 원문을 표시합니다.",
+    draftStatusLabel: "업데이트 중/확인 대기",
+    manualLocationTitle: "성/시 및 장소 수동 선택",
+    manualLocationSub: "GPS 권한이 거부되었거나 지역별로 직접 탐색할 때 사용합니다.",
+    manualLocationActive: "수동 선택한 지역 보기 중",
+    clearManualLocation: "수동 선택 해제",
+    nature: "자연",
+    cultureCommunity: "문화 및 커뮤니티",
+    adminDestinationsTitle: "목적지 프로필 관리 (34개 행정구역)",
+    adminDestinationsSub: "프로필 추가/수정/승인, 저작권 사진 업로드, 검증 좌표 입력 및 번역 관리.",
+  },
+  ja: {
+    searchRadius: "検索範囲",
+    regionLabel: "地域",
+    provinceLabel: "省・市",
+    allRegions: "全6地域",
+    allProvinces: "全34省・市",
+    legacyNamesLabel: "旧行政区画検索名",
+    searchWithLegacy: "スポット、現行または旧省名で検索...",
+    provincesDirectory: "34省・市と6地域",
+    provincesDirectorySub: "2025年再編後の行政単位と確認済みスポット。",
+    approvedCountSuffix: "件の承認済みスポット",
+    noApprovedInProvince: "この地域には承認済みの公開プロフィールがまだありません（現地確認待ち）。",
+    notUpdated: "未更新",
+    websiteLabel: "公式サイト",
+    phoneLabel: "電話番号",
+    experiencesLabel: "おすすめ体験",
+    nearbyShopsLabel: "周辺の店舗",
+    nearbyEventsLabel: "周辺のイベント",
+    coordsVerifiedBadge: "座標確認済み",
+    coordsPendingBadge: "座標未更新",
+    translationPendingNotice: "この言語の翻訳は承認待ちです — ベトナム語原文を表示しています。",
+    draftStatusLabel: "更新中/確認待ち",
+    manualLocationTitle: "省・市と場所を手動選択",
+    manualLocationSub: "GPSが拒否された場合や、手動で地域を選ぶ際に使用できます。",
+    manualLocationActive: "手動選択した地域を表示中",
+    clearManualLocation: "手動選択を解除",
+    nature: "自然",
+    cultureCommunity: "文化・コミュニティ",
+    adminDestinationsTitle: "スポットプロフィール管理（34行政単位）",
+    adminDestinationsSub: "追加・編集・承認、著作権画像のアップロード、確認済み座標入力、翻訳管理。",
+  },
+  zh: {
+    searchRadius: "搜索半径",
+    regionLabel: "区域",
+    provinceLabel: "省/市",
+    allRegions: "全部 6 个区域",
+    allProvinces: "全部 34 个省/市",
+    legacyNamesLabel: "旧行政区划检索名",
+    searchWithLegacy: "搜索目的地、现行或旧省市名称...",
+    provincesDirectory: "34 省市与 6 大区域",
+    provincesDirectorySub: "行政区划调整后的省市单位及已核实目的地档案。",
+    approvedCountSuffix: "个已核准目的地",
+    noApprovedInProvince: "该省市暂无已核准的公开档案（初始数据正在等待当地核实）。",
+    notUpdated: "暂未更新",
+    websiteLabel: "官方网站",
+    phoneLabel: "联系电话",
+    experiencesLabel: "推荐体验",
+    nearbyShopsLabel: "周边商家",
+    nearbyEventsLabel: "周边活动",
+    coordsVerifiedBadge: "坐标已核实",
+    coordsPendingBadge: "坐标暂未更新",
+    translationPendingNotice: "该语言翻译正在等待审校批准 — 当前显示越南语原文。",
+    draftStatusLabel: "更新中/待核实",
+    manualLocationTitle: "手动选择省市与地点",
+    manualLocationSub: "当拒绝 GPS 定位或按地区手动浏览时可使用。",
+    manualLocationActive: "正在按手动选择的省市浏览",
+    clearManualLocation: "清除手动选择",
+    nature: "自然风光",
+    cultureCommunity: "文化与社区",
+    adminDestinationsTitle: "目的地档案管理（34 个省市）",
+    adminDestinationsSub: "新增/编辑/审核档案、上传版权图片、录入核实坐标及管理多语种翻译。",
+  },
 };
+
+export function localeToTranslationTarget(locale: Locale): "en" | "ko" | "ja" | "zh-CN" | null {
+  if (locale === "vi") return null;
+  if (locale === "zh") return "zh-CN";
+  return locale;
+}
+
+export function resolveDestinationField(
+  locale: Locale,
+  profile: {
+    id: string;
+    name: string;
+    short_description: string;
+    story: string | null;
+    address_text: string | null;
+    translations?: Record<
+      "en" | "ko" | "ja" | "zh-CN",
+      {
+        status: string;
+        name: string | null;
+        short_description: string | null;
+        story: string | null;
+        address_text: string | null;
+      }
+    >;
+  },
+  field: "name" | "description" | "story" | "address",
+): { text: string | null; pending: boolean } {
+  const viText =
+    field === "name"
+      ? profile.name
+      : field === "description"
+        ? profile.short_description
+        : field === "story"
+          ? profile.story
+          : profile.address_text;
+
+  if (locale === "vi") {
+    return { text: viText, pending: false };
+  }
+
+  const targetKey = localeToTranslationTarget(locale);
+  if (!targetKey) return { text: viText, pending: false };
+
+  const entry = profile.translations?.[targetKey];
+  if (!entry || entry.status !== "approved") {
+    return { text: viText, pending: true };
+  }
+
+  // Prefer verified curated Hue translations if present in static content map
+  const curated = content[locale]?.[profile.id];
+  if (curated) {
+    if (field === "description" && curated.description)
+      return { text: curated.description, pending: false };
+    if (field === "story" && curated.story)
+      return { text: curated.story, pending: false };
+    if (field === "address" && curated.address)
+      return { text: curated.address, pending: false };
+  }
+
+  const translated =
+    field === "name"
+      ? entry.name
+      : field === "description"
+        ? entry.short_description
+        : field === "story"
+          ? entry.story
+          : entry.address_text;
+
+  return {
+    text: translated ?? viText,
+    pending: !translated && field !== "story" && field !== "address",
+  };
+}
 export const t = (locale: Locale, key: string) =>
   words[locale][key] ??
   extras[locale][key] ??
