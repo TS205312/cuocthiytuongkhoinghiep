@@ -123,7 +123,9 @@ export default function AdminDestinationsPanel({
     }
   }, []);
 
+  // Initial load
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadAdminDestinations();
   }, [loadAdminDestinations]);
 

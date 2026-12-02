@@ -1,34 +1,66 @@
-# CHẠM VIỆT
+# CHẠM VIỆT — Khám phá di sản & thương mại địa phương
 
-Mobile-first cultural travel and local commerce PWA built with Next.js, TypeScript, Leaflet/OpenStreetMap and Supabase.
+Ứng dụng web (PWA) giúp du khách **khám phá điểm đến, lễ hội, ẩm thực** và **mua đặc sản**
+của các địa phương Việt Nam. Mã nguồn mở, chạy được trên Android (TWA/Capacitor) và iOS.
 
-## Run locally
+- **Demo:** chạy `npm run dev` → http://localhost:3002
+- **Tài liệu:** `HUONG-DAN.md` (cấu trúc & debug), `docs/PLAY-STORE.md`, `docs/MOBILE-APPS.md`
 
-```powershell
-npm install
-npm run dev
+## Đánh giá nhanh (dành cho ban giám khảo)
+
+| Nội dung                                            | Vị trí                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------ |
+| Giao diện & trải nghiệm                             | `app/page.tsx`, `components/AppShell.tsx`, `app/globals.css` |
+| Dữ liệu điểm đến & lễ hội                           | `lib/data/index.ts` (+ `lib/data/destinations.ts`)           |
+| Đa ngôn ngữ (5 thứ tiếng)                           | `lib/i18n/index.ts`                                          |
+| API (đăng nhập, giỏ hàng, đơn, người bán, quản trị) | `app/api/**`                                                 |
+| Thanh toán VNPay                                    | `lib/payments/`, `app/api/payments/vnpay/`                   |
+| Schema & seed CSDL                                  | `supabase/migrations/`, `supabase/seed.sql`                  |
+| Kiểm thử                                            | `lib/*.test.ts` (Vitest), `e2e/` (Playwright)                |
+| Đóng gói di động                                    | `capacitor.config.ts`, `android/`, `ios/`                    |
+
+**Điểm nổi bật:** PWA cài đặt được, đa ngôn ngữ, bản đồ OpenStreetMap, giỏ hàng & thanh toán
+VNPay có xác minh HMAC, phân quyền người bán/quản trị, dữ liệu 14+ điểm đến toàn quốc.
+
+## Công nghệ
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Auth/Postgres/RLS)
+· VNPay · Leaflet/OpenStreetMap · Vitest + PGlite · Playwright · Capacitor.
+
+## Cấu trúc thư mục
+
+```
+├─ app/            # Trang + API routes (Next.js App Router)
+├─ components/     # Component React (AppShell, MapPanel, AdminDestinationsPanel)
+├─ lib/            # Logic dùng chung (data, i18n, geo, security, payments, supabase, user)
+├─ database/       # Data center dạng file (users.json) + README
+├─ public/         # Asset tĩnh (PWA: manifest, sw.js, icons, images)
+├─ assets/         # File thiết kế gốc (logo, ảnh nguồn)
+├─ supabase/       # Migrations + seed
+├─ docs/           # Tài liệu (PLAY-STORE, MOBILE-APPS, AUDIT, DEPLOYMENT)
+├─ e2e/            # Test end-to-end
+└─ (gốc)           # Cấu hình: package.json, next.config.ts, capacitor.config.ts...
 ```
 
-Open `http://localhost:3002`.
+## Chạy dự án
 
-## Supabase setup
+```bash
+npm install
+cp .env.example .env.local   # điền key Supabase/VNPay (tùy chọn)
+npm run dev                  # http://localhost:3002
+```
 
-1. Create a Supabase project and copy `.env.example` to `.env.local`.
-2. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and the server-only `SUPABASE_SERVICE_ROLE_KEY`.
-3. Apply migrations `0001_platform.sql` through `0005_persistent_carts.sql` in order, then apply `supabase/seed.sql`.
-4. Configure Supabase Auth email confirmation and redirect URLs. Create a public Storage bucket named `product-media` (or configure `SUPABASE_PRODUCT_MEDIA_BUCKET`) for seller product images.
-5. Make a user an admin only through a trusted project administrator workflow. Never expose role assignment to the client.
+## Kiểm tra
 
-The marketplace catalog reads published products and verified stores from Supabase. Sellers can register a business, submit their store and products for review, manage catalog/inventory and fulfill paid orders. Admin reviews businesses, stores and products. Customers can check orders and cancel a pending payment; cancellation releases reserved inventory.
+```bash
+npm run typecheck   # kiểm tra kiểu
+npm run lint        # lint
+npm test            # unit + migration/RLS (PGlite)
+npm run build       # build production
+```
 
-## VNPay sandbox
+## Lưu ý
 
-Set `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`, `VNPAY_PAYMENT_URL` and `NEXT_PUBLIC_APP_URL`. Configure the merchant IPN callback to `https://<public-host>/api/payments/vnpay/ipn`. VNPay return URLs display a provisional result only; an HMAC-SHA512 verified IPN updates payment/order state. Orders reserve inventory for 20 minutes. Callback processing verifies signature, amount, expiry and duplicate notifications.
-
-The sandbox callback requires a publicly reachable HTTPS deployment or tunnel. Localhost alone cannot receive an external VNPay IPN. Never use sandbox credentials in production or claim a payment is complete based only on the browser return URL.
-
-Actual Supabase persistence and an end-to-end VNPay sandbox transaction require your project keys, merchant credentials, database migrations and a reachable IPN URL. With no `.env.local`, the application fails closed and does not create orders.
-
-## Validation
-
-`npm test` runs unit tests and PGlite PostgreSQL migration/RLS/order tests. It does not connect to a live Supabase project or VNPay account. `npm run test:e2e`, `npm run typecheck`, `npm run lint` and `npm run build` are also available.
+- Không có `.env.local`: app chạy chế độ "fail closed", không tạo đơn/đăng nhập thật.
+- Ảnh minh họa có thể chưa đúng từng địa điểm; có thể thay trong `public/images/`.
+- Không commit `.env.local`, `node_modules/`, build output (đã có `.gitignore`).

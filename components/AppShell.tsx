@@ -179,20 +179,20 @@ function normalizePersisted<T>(key: string, value: unknown, initial: T): T {
   return value as T;
 }
 function usePersisted<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(initial);
-  const [ready, setReady] = useState(false);
-  // This effect hydrates browser-owned state after SSR; it is intentionally client-only.
-  // The initializer is only a fallback; callers may pass fresh array literals on each render.
-  // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
-  useEffect(() => {
+  const [value, setValue] = useState<T>(() => {
+    if (typeof window === "undefined") return initial;
     try {
       const saved = localStorage.getItem(key);
-      if (saved)
-        setValue(normalizePersisted<T>(key, JSON.parse(saved), initial));
+      if (saved) return normalizePersisted<T>(key, JSON.parse(saved), initial);
     } catch {}
-    setReady(true);
-  }, [key]);
+    return initial;
+  });
+  const [ready, setReady] = useState(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReady(true);
+  }, []);
+useEffect(() => {
     if (ready) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
