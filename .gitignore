@@ -16,3 +16,7 @@ android/local.properties
 ios/App/Pods/
 ios/App/build/
 ios/DerivedData/
+
+# Local QA captures and unpacked server release bundle
+/artifacts/
+/releases/server/ChamViet-Server/

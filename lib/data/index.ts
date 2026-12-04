@@ -22,6 +22,7 @@ export type Place = {
   lng: number;
   locationVerified: boolean;
   image: string;
+  image_attribution?: Omit<import("./destinations").ImageAttribution, "url">;
   rating: string;
 };
 export const places: Place[] = [
@@ -90,8 +91,8 @@ export const places: Place[] = [
     lat: 16.405,
     lng: 107.684,
     locationVerified: false,
-    image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",
+    image: "",
+    image_attribution: undefined,
     rating: "—",
   },
   {
@@ -108,8 +109,8 @@ export const places: Place[] = [
     lat: 16.472622,
     lng: 107.588501,
     locationVerified: false,
-    image:
-      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85",
+    image: "",
+    image_attribution: undefined,
     rating: "—",
   },
   {
@@ -127,8 +128,8 @@ export const places: Place[] = [
     lat: 16.466,
     lng: 107.585,
     locationVerified: false,
-    image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",
+    image: "",
+    image_attribution: undefined,
     rating: "—",
   },
   {
@@ -145,8 +146,8 @@ export const places: Place[] = [
     lat: 21.0285,
     lng: 105.8542,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/legacy-ho-hoan-kiem.jpg",
+    image_attribution: {"copyright":"\"Hoan Kiem Lake - Hanoi\" by MichaelTyler is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.","source":"https://www.flickr.com/photos/81402356@N00/16790918651","author":"MichaelTyler","license_name":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","image_role":"cover","alt_text":"Hoan Kiem Lake Hanoi, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -163,8 +164,8 @@ export const places: Place[] = [
     lat: 21.0276,
     lng: 105.8342,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-01-d02.jpg",
+    image_attribution: {"copyright":"Daderot (CC0)","source":"https://commons.wikimedia.org/wiki/File:Main_gate_-_Temple_of_Literature,_Hanoi_-_DSC04519.JPG","author":"Daderot","license_name":"CC0","license_url":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","image_role":"cover","alt_text":"Văn Miếu – Quốc Tử Giám, Hà Nội, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -181,8 +182,8 @@ export const places: Place[] = [
     lat: 10.7723,
     lng: 106.6981,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/legacy-ben-thanh.jpg",
+    image_attribution: {"copyright":"\"File:Produce in Ben Thanh Market - Ho Chi Minh City, Vietnam - DSC01093.JPG\" by Daderot is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/deed.en.","source":"https://commons.wikimedia.org/w/index.php?curid=39359498","author":"Daderot","license_name":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","image_role":"cover","alt_text":"Ben Thanh Market Ho Chi Minh City, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -199,8 +200,8 @@ export const places: Place[] = [
     lat: 10.7797,
     lng: 106.699,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/legacy-nha-tho-duc-ba.jpg",
+    image_attribution: {"copyright":"\"Inside Notre Dame Cathedral, Ho Chi Minh City, Vietnam (3371553898)\" by Dennis Jarvis from Halifax, Canada is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.","source":"https://commons.wikimedia.org/w/index.php?curid=66993994","author":"Dennis Jarvis from Halifax, Canada","license_name":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","image_role":"cover","alt_text":"Notre Dame Cathedral Ho Chi Minh City, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -217,8 +218,8 @@ export const places: Place[] = [
     lat: 15.8801,
     lng: 108.338,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-04-d01.jpg",
+    image_attribution: {"copyright":"© Steffen Schmitz ( Carschten ) / Wikimedia Commons / CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg","author":"Steffen Schmitz ( more photos )","license_name":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0","image_role":"cover","alt_text":"Phố cổ Hội An, Đà Nẵng, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -235,8 +236,8 @@ export const places: Place[] = [
     lat: 15.98,
     lng: 108,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/legacy-ba-na-hills.jpg",
+    image_attribution: {"copyright":"\"The Golden Bridge, Ba Na Hills, Vietnam\" by . Ray in Manila is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.","source":"https://commons.wikimedia.org/w/index.php?curid=174365608","author":". Ray in Manila","license_name":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","image_role":"cover","alt_text":"Ba Na Hills Golden Bridge, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -253,8 +254,8 @@ export const places: Place[] = [
     lat: 15.9928,
     lng: 108.256,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-04-d03.jpg",
+    image_attribution: {"copyright":"Muralikrishna m (CC BY-SA 4.0)","source":"https://commons.wikimedia.org/wiki/File:Marble_Mountains_-_Ngu_Hanh_Son_District_-_South_of_Da_Nang_City_-_Vietnam_(1).jpg","author":"Muralikrishna m","license_name":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0","image_role":"cover","alt_text":"Danh thắng Ngũ Hành Sơn, Đà Nẵng, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -271,8 +272,8 @@ export const places: Place[] = [
     lat: 20.9101,
     lng: 107.1839,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-08-d01.jpg",
+    image_attribution: {"copyright":"Syced (CC0)","source":"https://commons.wikimedia.org/wiki/File:Ha_Long_bay_tourism.jpg","author":"Syced","license_name":"CC0","license_url":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","image_role":"cover","alt_text":"Vịnh Hạ Long, Quảng Ninh, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -289,8 +290,8 @@ export const places: Place[] = [
     lat: 22.3364,
     lng: 103.8438,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-19-d01.jpg",
+    image_attribution: {"copyright":"Jakub Hałun (CC BY 4.0)","source":"https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1202_3586.jpg","author":"Jakub Hałun","license_name":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0","image_role":"cover","alt_text":"Sa Pa, Lào Cai, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -307,8 +308,8 @@ export const places: Place[] = [
     lat: 10.03,
     lng: 105.78,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-06-d01.jpg",
+    image_attribution: {"copyright":"Jean-Marc Astesana from Voisins le Bretonneux, France (CC BY-SA 2.0)","source":"https://commons.wikimedia.org/wiki/File:Cai_Rang_floating_market_(15886375226).jpg","author":"Jean-Marc Astesana from Voisins le Bretonneux, France","license_name":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0","image_role":"cover","alt_text":"Chợ nổi Cái Răng, Cần Thơ, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -325,8 +326,8 @@ export const places: Place[] = [
     lat: 11.9404,
     lng: 108.4583,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-28-d01.jpg",
+    image_attribution: {"copyright":"\"Dalat market, Vietnam\" by Roy Kim is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.","source":"https://commons.wikimedia.org/w/index.php?curid=5831102","author":"Roy Kim","license_name":"CC BY 2.0","license_url":"https://creativecommons.org/licenses/by/2.0/","image_role":"cover","alt_text":"Đà Lạt, Lâm Đồng, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -343,8 +344,8 @@ export const places: Place[] = [
     lat: 10.227,
     lng: 103.959,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-34-d01.jpg",
+    image_attribution: {"copyright":"Quangpraha (CC0)","source":"https://commons.wikimedia.org/wiki/File:Phu_Quoc_Island_02.jpg","author":"Quangpraha","license_name":"CC0","license_url":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","image_role":"cover","alt_text":"Đảo Phú Quốc, An Giang, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -361,8 +362,8 @@ export const places: Place[] = [
     lat: 20.29,
     lng: 105.89,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/legacy-co-do-hoa-lu.jpg",
+    image_attribution: {"copyright":"\"Main Gate, Hoa Lu\" by Rod Waddington is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.","source":"https://www.flickr.com/photos/64607715@N05/49331567697","author":"Rod Waddington","license_name":"CC BY-SA 2.0","license_url":"https://creativecommons.org/licenses/by-sa/2.0/","image_role":"cover","alt_text":"Hoa Lu Ancient Capital Ninh Binh, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
   {
@@ -379,8 +380,8 @@ export const places: Place[] = [
     lat: 17.61,
     lng: 106.42,
     locationVerified: true,
-    image:
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/destinations/vn-24-d01.jpg",
+    image_attribution: {"copyright":"[Tycho] talk , http://shansov.net (CC BY-SA 3.0)","source":"https://commons.wikimedia.org/wiki/File:Phong_Nha-Ke_Bang_cave3.jpg","author":"[Tycho] talk , http://shansov.net","license_name":"CC BY-SA 3.0","license_url":"https://creativecommons.org/licenses/by-sa/3.0","image_role":"cover","alt_text":"Phong Nha – Kẻ Bàng, Quảng Trị, Việt Nam","accessed_at":"2026-12-03"},
     rating: "—",
   },
 ];
@@ -453,6 +454,7 @@ export const products: Product[] = [
 export type EventStatus = "upcoming" | "ongoing" | "ended";
 export type EventItem = {
   id: string;
+  province_id: string;
   name: string;
   venue: string;
   address: string;
@@ -461,81 +463,131 @@ export type EventItem = {
   description: string;
   image: string;
   verified: boolean;
+  schedule_status: "confirmed" | "planned";
+  source_name: string;
+  source_url: string;
 };
 export const events: EventItem[] = [
   {
-    id: "ao-dai-festival",
-    name: "Lễ hội Áo dài Huế",
-    venue: "Hoàng thành Huế",
-    address: "Kinh thành Huế, phường Phú Thuận, Huế",
-    start: "07-20",
-    end: "07-27",
-    description:
-      "Các hoạt động trình diễn áo dài, di sản và nghi lễ truyền thống diễn ra trong khuôn khổ Festival Huế. Ngày cụ thể có thể thay đổi theo năm.",
-    image: "/images/hue/ao-dai.jpg",
-    verified: false,
+    "id": "hue-asean-photo-exhibition-2026",
+    "province_id": "vn-03",
+    "name": "Triển lãm ảnh văn hóa nghệ thuật các nước ASEAN",
+    "venue": "Phố đi bộ Nguyễn Đình Chiểu, thành phố Huế",
+    "address": "Thành phố Huế",
+    "start": "2026-12-11",
+    "end": "2026-12-25",
+    "description": "Kế hoạch của UBND thành phố nêu thời gian dự kiến từ ngày 11 đến 25/12/2026.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "planned",
+    "source_name": "Sở Văn hóa, Thể thao và Du lịch thành phố Huế",
+    "source_url": "https://svhttdl.hue.gov.vn/tin-tuc-su-kien/ke-hoach-to-chuc-trien-lam-anh-van-hoa-nghe-thuat-cac-nuoc-asean-tai-thanh-pho-hue-nam-2026.html"
   },
   {
-    id: "thien-mu-festival",
-    name: "Lễ hội chùa Thiên Mụ",
-    venue: "Chùa Thiên Mụ",
-    address: "Đồi Hà Khê, phường Kim Long, Huế",
-    start: "07-15",
-    end: "07-16",
-    description:
-      "Lễ Vía Phật tổ chùa Thiên Mụ (15/7 âm lịch) với lễ rước Phật, trai đàn và các nghi thức truyền thống bên dòng sông Hương.",
-    image: "/images/hue/thien-mu.jpg",
-    verified: false,
+    "id": "hue-countdown-2027",
+    "province_id": "vn-03",
+    "name": "Countdown – Chào năm mới 2027",
+    "venue": "Thành phố Huế",
+    "address": "Thành phố Huế",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "description": "Có trong kế hoạch Festival Huế 2026 của UBND thành phố; địa điểm và giờ cụ thể cần xem thông báo mới.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "planned",
+    "source_name": "Kế hoạch Festival Huế 2026 – UBND thành phố Huế",
+    "source_url": "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2026/Thang1/00.00.H57-500-KH-UBND-2025-PL2_signed.pdf#page=1"
   },
   {
-    id: "cau-ngu",
-    name: "Lễ hội Cầu Ngư",
-    venue: "Vùng biển Thuận An",
-    address: "Thị xã Hương Thủy, Huế",
-    start: "01-12",
-    end: "01-14",
-    description:
-      "Lễ hội của ngư dân ven biển cầu mong mùa đánh bắt bình an, theo lịch âm (tháng 1 âm lịch).",
-    image: "/images/hue/cau-ngu.jpg",
-    verified: false,
+    "id": "hue-cuu-dinh-exhibition-2026",
+    "province_id": "vn-03",
+    "name": "Triển lãm Cửu Đỉnh triều Nguyễn – Trải nghiệm di sản bằng công nghệ số",
+    "venue": "Lầu Tàng Thơ, 344 Đinh Tiên Hoàng, thành phố Huế",
+    "address": "Thành phố Huế",
+    "start": "2026-04-22",
+    "end": "2026-12-30",
+    "description": "Lịch sự kiện của cổng thông tin địa phương ghi triển lãm diễn ra đến ngày 30/12/2026.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "confirmed",
+    "source_name": "Lịch sự kiện – Cổng thông tin điện tử phường Phong Dinh, Huế",
+    "source_url": "https://phongdinh.hue.gov.vn/Trang-chu/Su-kien/Chi-tiet-su-kien"
   },
   {
-    id: "trung-thu",
-    name: "Tết Trung Thu Huế",
-    venue: "Phố đi bộ Nguyễn Đình Chiểu",
-    address: "Đường Nguyễn Đình Chiểu, TP. Huế",
-    start: "09-25",
-    end: "09-27",
-    description:
-      "Rước đèn, múa lân và các hoạt động đón Tết Đoàn Viên. Ngày tổ chức theo lịch âm (15/8 âm lịch).",
-    image: "/images/hue/trung-thu.jpg",
-    verified: false,
+    "id": "hue-badminton-2026",
+    "province_id": "vn-03",
+    "name": "Giải Cầu lông quốc tế FELET Vietnam International Series 2026",
+    "venue": "Nhà thi đấu Quảng trường Văn hóa, Thể thao thành phố Huế",
+    "address": "Thành phố Huế",
+    "start": "2026-12-01",
+    "end": "2026-12-06",
+    "description": "Lịch sự kiện chính thức của thành phố ghi giải đấu diễn ra từ ngày 1 đến 6/12/2026.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "confirmed",
+    "source_name": "Lịch sự kiện – Cổng thông tin điện tử phường Phong Dinh, Huế",
+    "source_url": "https://phongdinh.hue.gov.vn/Trang-chu/Su-kien/Chi-tiet-su-kien"
   },
+  {
+    "id": "danang-christmas-market-2026",
+    "province_id": "vn-04",
+    "name": "Da Nang Christmas Market 2026",
+    "venue": "Ariyana Convention Centre, 107 Võ Nguyên Giáp, Đà Nẵng",
+    "address": "Đà Nẵng",
+    "start": "2026-12-04",
+    "end": "2026-12-06",
+    "description": "Lịch sự kiện du lịch chính thức của Đà Nẵng đăng ngày tổ chức 4–6/12/2026.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "confirmed",
+    "source_name": "Da Nang 2026 Official Events & Festivals Calendar",
+    "source_url": "https://danangfantasticity.com/en/danang-2026-the-official-events-festivals-calendar"
+  },
+  {
+    "id": "hoi-an-cultural-heritage-day-2026",
+    "province_id": "vn-04",
+    "name": "Hoạt động kỷ niệm Ngày Di sản Văn hóa Việt Nam tại Hội An",
+    "venue": "Khu phố cổ Hội An",
+    "address": "Hội An, Đà Nẵng",
+    "start": "2026-11-23",
+    "end": "2026-12-07",
+    "description": "Chuỗi triển lãm, trình diễn và hoạt động văn hóa theo lịch sự kiện du lịch chính thức của Đà Nẵng.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "confirmed",
+    "source_name": "Da Nang 2026 Official Events & Festivals Calendar",
+    "source_url": "https://danangfantasticity.com/en/danang-2026-the-official-events-festivals-calendar"
+  },
+  {
+    "id": "dalat-flower-festival-2026",
+    "province_id": "vn-28",
+    "name": "Lễ hội Hoa Đà Lạt lần thứ 11 năm 2026",
+    "venue": "Đà Lạt và các khu vực lân cận, Lâm Đồng",
+    "address": "Lâm Đồng",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "description": "Trang Du lịch Việt Nam của Cục Du lịch Quốc gia Việt Nam đăng lịch từ ngày 1 đến 31/12/2026.",
+    "image": "",
+    "verified": true,
+    "schedule_status": "confirmed",
+    "source_name": "Cục Du lịch Quốc gia Việt Nam – Vietnam Tourism",
+    "source_url": "https://vietnam.travel/things-to-do/festival-event/11th-da-lat-flower-festival-2026/"
+  }
 ];
 
-export function eventRange(
-  e: EventItem,
-  now: Date = new Date(),
-): { start: Date; end: Date } {
-  const year = now.getFullYear();
-  const [sm, sd] = e.start.split("-").map(Number);
-  const [em, ed] = e.end.split("-").map(Number);
-  const start = new Date(year, sm - 1, sd, 0, 0, 0, 0);
-  let end = new Date(year, em - 1, ed, 23, 59, 59, 999);
-  if (end < start) end = new Date(year + 1, em - 1, ed, 23, 59, 59, 999);
-  return { start, end };
+export function eventRange(e: EventItem, _now?: Date): { start: Date; end: Date } {
+  const parseBoundary = (value: string, endOfDay: boolean) =>
+    new Date(/[T ]/.test(value) ? value : `${value}T${endOfDay ? "23:59:59.999" : "00:00:00"}`);
+  return {
+    start: parseBoundary(e.start, false),
+    end: parseBoundary(e.end, true),
+  };
 }
 
 export function eventStatus(e: EventItem, now: Date = new Date()): EventStatus {
-  const { start, end } = eventRange(e, now);
+  const { start, end } = eventRange(e);
   if (now < start) return "upcoming";
-  if (now > end) {
-    const next = eventRange(
-      e,
-      new Date(now.getFullYear() + 1, now.getMonth(), 1),
-    );
-    return now < next.start ? "upcoming" : "ended";
-  }
+  if (now > end) return "ended";
   return "ongoing";
 }
 

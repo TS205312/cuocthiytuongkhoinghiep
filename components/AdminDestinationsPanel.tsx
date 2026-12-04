@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock3,
   Globe,
-  ImagePlus,
   MapPin,
   Plus,
   ShieldAlert,
@@ -22,6 +21,7 @@ import {
   type TranslationEntryStatus,
   type TranslationTargetKey,
 } from "@/lib/data";
+import DestinationImageLibrary from "@/components/DestinationImageLibrary";
 
 type AdminDestinationRow = DestinationProfile;
 
@@ -85,12 +85,6 @@ export default function AdminDestinationsPanel({
     coordinate_source: "",
   });
 
-  const [uploadTargetId, setUploadTargetId] = useState<string | null>(null);
-  const [uploadForm, setUploadForm] = useState<{
-    file: File | null;
-    copyright: string;
-    source: string;
-  }>({ file: null, copyright: "", source: "" });
 
   const [transTargetId, setTransTargetId] = useState<string | null>(null);
   const [transLocale, setTransLocale] = useState<TranslationTargetKey>("en");
@@ -291,32 +285,6 @@ export default function AdminDestinationsPanel({
     await loadAdminDestinations();
   }
 
-  async function handleUploadImage(e: React.FormEvent) {
-    e.preventDefault();
-    if (!uploadTargetId || !uploadForm.file) {
-      onToast("Vui lòng chọn tệp ảnh.");
-      return;
-    }
-    const fd = new FormData();
-    fd.set("destinationId", uploadTargetId);
-    fd.set("file", uploadForm.file);
-    fd.set("copyright", uploadForm.copyright);
-    fd.set("source", uploadForm.source);
-    const res = await fetch("/api/admin/destinations/upload", {
-      method: "POST",
-      body: fd,
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      onToast(data.error ?? "Tải ảnh thất bại.");
-      return;
-    }
-    onToast("Đã tải lên ảnh kèm thông tin bản quyền.");
-    setUploadTargetId(null);
-    setUploadForm({ file: null, copyright: "", source: "" });
-    await loadAdminDestinations();
-  }
-
   function openTranslations(
     p: AdminDestinationRow,
     loc: TranslationTargetKey = "en",
@@ -359,6 +327,8 @@ export default function AdminDestinationsPanel({
   }
 
   return (
+    <>
+    <DestinationImageLibrary profiles={profiles} units={units} onToast={onToast} />
     <section className="profile-panel" style={{ marginTop: 16 }}>
       <div className="section-head" style={{ marginBottom: 10 }}>
         <div>
@@ -704,15 +674,6 @@ export default function AdminDestinationsPanel({
                     type="button"
                     className="btn-outline"
                     onClick={() =>
-                      setUploadTargetId(uploadTargetId === p.id ? null : p.id)
-                    }
-                  >
-                    <ImagePlus size={13} /> Ảnh bản quyền
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-outline"
-                    onClick={() =>
                       transTargetId === p.id
                         ? setTransTargetId(null)
                         : openTranslations(p, "en")
@@ -900,58 +861,6 @@ export default function AdminDestinationsPanel({
                   </form>
                 )}
 
-                {uploadTargetId === p.id && (
-                  <form
-                    onSubmit={handleUploadImage}
-                    className="admin-subform"
-                    style={{ display: "grid", gap: 8, marginTop: 10 }}
-                  >
-                    <h5>Tải lên ảnh có bản quyền (JPG/PNG/WEBP, tối đa 5MB)</h5>
-                    <input
-                      required
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp"
-                      onChange={(e) =>
-                        setUploadForm((v) => ({
-                          ...v,
-                          file: e.target.files?.[0] ?? null,
-                        }))
-                      }
-                    />
-                    <input
-                      required
-                      placeholder="Chủ sở hữu bản quyền / Giấy phép (vd: CC BY-SA 4.0 / Sở Du lịch)"
-                      value={uploadForm.copyright}
-                      onChange={(e) =>
-                        setUploadForm((v) => ({
-                          ...v,
-                          copyright: e.target.value,
-                        }))
-                      }
-                    />
-                    <input
-                      required
-                      placeholder="Nguồn gốc ảnh / URL tham chiếu"
-                      value={uploadForm.source}
-                      onChange={(e) =>
-                        setUploadForm((v) => ({ ...v, source: e.target.value }))
-                      }
-                    />
-                    <div style={{ display: "flex", gap: 8 }}>
-                      <button className="btn-primary" type="submit">
-                        Tải ảnh lên
-                      </button>
-                      <button
-                        className="btn-outline"
-                        type="button"
-                        onClick={() => setUploadTargetId(null)}
-                      >
-                        Đóng
-                      </button>
-                    </div>
-                  </form>
-                )}
-
                 {transTargetId === p.id && (
                   <div
                     className="admin-subform"
@@ -1048,5 +957,6 @@ export default function AdminDestinationsPanel({
         </div>
       )}
     </section>
+    </>
   );
 }

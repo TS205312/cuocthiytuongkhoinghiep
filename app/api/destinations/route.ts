@@ -147,9 +147,47 @@ export async function GET(request: Request) {
     }
     if (!profilesRes.error && profilesRes.data) {
       const unitById = new Map(units.map((u) => [u.id, u]));
-      const dbApproved = (profilesRes.data as Record<string, unknown>[]).map(
+      const rawProfiles = profilesRes.data as Record<string, unknown>[];
+      const ids = rawProfiles.map((r) => String(r.id));
+      const mediaRes = ids.length
+        ? await supabase.from("destination_media").select("destination_id,image_url,image_role,position,alt_text,attribution_text,source_url,license_name,license_url").in("destination_id", ids).eq("review_status", "approved").order("image_role", { ascending: true }).order("position")
+        : { data: [], error: null };
+      const mediaByDestination = new Map<string, Array<{
+        destination_id: string; image_url: string; image_role: string; position: number;
+        alt_text: string; attribution_text: string | null; source_url: string | null;
+        license_name: string | null; license_url: string | null;
+      }>>();
+      for (const item of mediaRes.data ?? []) {
+        const rows = mediaByDestination.get(item.destination_id) ?? [];
+        rows.push(item);
+        mediaByDestination.set(item.destination_id, rows);
+      }
+      const dbApproved = rawProfiles.map(
         (r) => mapDbRowToProfile(r, unitById),
       );
+      const localProfileBySeedId = new Map(seedProfiles.map((p) => [p.seed_id ?? p.id, p]));
+      for (const profile of dbApproved) {
+        const approvedMedia = mediaByDestination.get(profile.id);
+        if (approvedMedia?.length) {
+          profile.image_urls = approvedMedia.map((item) => item.image_url);
+          profile.image_attributions = approvedMedia.map((item) => ({
+            url: item.image_url,
+            copyright: item.attribution_text ?? item.license_name ?? "",
+            source: item.source_url ?? item.license_url ?? "",
+          }));
+        } else {
+          const local = localProfileBySeedId.get(profile.seed_id ?? profile.id);
+          const hasCuratedLocalImage = local?.image_attributions.some(
+            (attribution) =>
+              attribution.url.startsWith("/images/destinations/") &&
+              Boolean(attribution.license_name && attribution.source),
+          );
+          if (local?.image_urls.length && hasCuratedLocalImage) {
+            profile.image_urls = [...local.image_urls];
+            profile.image_attributions = [...local.image_attributions];
+          }
+        }
+      }
       if (dbApproved.length > 0) {
         allProfiles = dbApproved;
       }

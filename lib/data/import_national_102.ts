@@ -6,7 +6,7 @@ import {
   type DestinationProfile,
   type MergeReport,
 } from "./destinations";
-import { distanceKm } from "@/lib/geo";
+import { distanceKm } from "../geo";
 
 export type SqlExecutor = {
   query: <T extends Record<string, unknown>>(

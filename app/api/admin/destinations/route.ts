@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { userSupabase } from "@/lib/supabase/server";
 import {
   destinationMergeReport,
+  destinationProfiles as seedProfiles,
   emptyPendingTranslations,
   seedDataset,
   type DestinationDataStatus,
@@ -72,7 +73,7 @@ export async function GET() {
   const auth = await requireEditorOrAdmin();
   if ("error" in auth) return auth.error;
 
-  const [unitsRes, profilesRes] = await Promise.all([
+  const [unitsRes, profilesRes, mediaRes] = await Promise.all([
     auth.db
       .from("administrative_units")
       .select("*")
@@ -82,6 +83,12 @@ export async function GET() {
       .select("*")
       .order("province_id", { ascending: true })
       .order("name", { ascending: true }),
+    auth.db
+      .from("destination_media")
+      .select("destination_id,image_url,image_role,position,attribution_text,source_url")
+      .eq("review_status", "approved")
+      .order("image_role", { ascending: true })
+      .order("position"),
   ]);
 
   if (unitsRes.error || profilesRes.error) {
@@ -91,9 +98,29 @@ export async function GET() {
     );
   }
 
+  const approvedMedia = new Map<string, NonNullable<typeof mediaRes.data>>();
+  for (const item of mediaRes.data ?? []) {
+    const rows = approvedMedia.get(item.destination_id) ?? [];
+    rows.push(item);
+    approvedMedia.set(item.destination_id, rows);
+  }
+  const localProfileBySeedId = new Map(seedProfiles.map((profile) => [profile.seed_id ?? profile.id, profile]));
+  const profiles = (profilesRes.data ?? []).map((profile) => {
+    const images = approvedMedia.get(profile.id);
+    if (images?.length) return {
+      ...profile,
+      image_urls: images.map((image) => image.image_url),
+      image_attributions: images.map((image) => ({ url: image.image_url, copyright: image.attribution_text ?? "", source: image.source_url ?? "" })),
+    };
+    if (!Array.isArray(profile.image_urls) || profile.image_urls.length === 0) {
+      const local = localProfileBySeedId.get(profile.seed_id ?? profile.id);
+      if (local?.image_urls.length) return { ...profile, image_urls: [...local.image_urls], image_attributions: [...local.image_attributions] };
+    }
+    return profile;
+  });
   return NextResponse.json({
     administrativeUnits: unitsRes.data ?? [],
-    profiles: profilesRes.data ?? [],
+    profiles,
     mergeReport: destinationMergeReport,
   });
 }

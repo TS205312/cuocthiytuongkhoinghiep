@@ -7,7 +7,7 @@ import type { DestinationProfile } from "@/lib/data";
 const icon = (emoji: string, color = "#8e1016") =>
   L.divIcon({
     className: "",
-    html: `<div style="background:${color};color:white;border:2px solid white;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);width:30px;height:30px;display:grid;place-items:center;box-shadow:0 3px 10px #24151166"><span style="transform:rotate(45deg);font-size:14px">${emoji}</span></div>`,
+    html: `<div style="background:${color};color:white;border:2px solid white;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);width:30px;height:30px;display:grid;place-items:center;box-shadow:0 3px 10px #24151166"><span style="transform:rotate(45deg);font-size: 16px">${emoji}</span></div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 30],
     popupAnchor: [0, -30],

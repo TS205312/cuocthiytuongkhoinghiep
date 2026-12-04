@@ -1,5 +1,5 @@
-import seedDatasetRaw from "@/database/cham_viet_destination_profiles_102.json";
-import { distanceKm } from "@/lib/geo";
+import seedDatasetRaw from "../../database/cham_viet_destination_profiles_102.json";
+import { distanceKm } from "../geo";
 
 export type TranslationTargetKey = "en" | "ko" | "ja" | "zh-CN";
 export type TranslationEntryStatus = "pending" | "draft" | "approved";
@@ -28,6 +28,12 @@ export type ImageAttribution = {
   copyright: string;
   source: string;
   uploaded_at?: string;
+  author?: string;
+  license_name?: string;
+  license_url?: string;
+  image_role?: "cover" | "gallery";
+  alt_text?: string;
+  accessed_at?: string;
 };
 
 export type AdministrativeUnit = {
@@ -94,6 +100,7 @@ export type LegacyPlaceInput = {
   lng: number;
   locationVerified: boolean;
   image: string;
+  image_attribution?: Omit<ImageAttribution, "url">;
   rating: string;
 };
 
@@ -122,6 +129,7 @@ export type SeedDataset = {
     ticket_price: string | null;
     official_website: string | null;
     image_urls: string[];
+    image_attributions?: ImageAttribution[];
     qr_code_url: string | null;
     data_status: DestinationDataStatus;
     source_note: string;
@@ -384,17 +392,12 @@ export function convertLegacyPlaceToProfile(
     phone: null,
     image_urls: place.image ? [place.image] : [],
     image_attributions: place.image
-      ? [
-          {
-            url: place.image,
-            copyright: place.image.startsWith("/images/hue/")
-              ? "Tư liệu Chạm Việt Huế (xem IMAGE_SOURCES.json)"
-              : "Ảnh minh họa hiện có của hồ sơ",
-            source: place.image.startsWith("/images/hue/")
-              ? "local:/images/hue/IMAGE_SOURCES.json"
-              : "legacy_seed",
-          },
-        ]
+      ? [{
+          url: place.image,
+          ...place.image_attribution,
+          copyright: place.image_attribution?.copyright ?? (place.image.startsWith("/images/hue/") ? "T? li?u Ch?m Vi?t Hu? (xem IMAGE_SOURCES.json)" : "?nh ??a ?i?m c? gi?y ph?p ?? ki?m tra"),
+          source: place.image_attribution?.source ?? (place.image.startsWith("/images/hue/") ? "local:/images/hue/IMAGE_SOURCES.json" : "legacy_seed"),
+        }]
       : [],
     qr_code_url: isVerified ? `/?place=${place.id}` : null,
     rating: null,
@@ -528,7 +531,7 @@ export function mergeDestinationDatasets(
       official_website: seed.official_website,
       phone: null,
       image_urls: [...seed.image_urls],
-      image_attributions: [],
+      image_attributions: [...(seed.image_attributions ?? [])],
       qr_code_url: seed.qr_code_url,
       rating: null,
       data_status: seed.data_status,

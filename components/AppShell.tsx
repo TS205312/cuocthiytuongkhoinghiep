@@ -51,6 +51,7 @@ import {
   regions as initialRegions,
   type AdministrativeUnit,
   type DestinationProfile,
+  type EventItem,
   type Product,
 } from "@/lib/data";
 import { distanceKm } from "@/lib/geo";
@@ -179,20 +180,26 @@ function normalizePersisted<T>(key: string, value: unknown, initial: T): T {
   return value as T;
 }
 function usePersisted<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    if (typeof window === "undefined") return initial;
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved) return normalizePersisted<T>(key, JSON.parse(saved), initial);
-    } catch {}
-    return initial;
-  });
+  const [value, setValue] = useState<T>(initial);
   const [ready, setReady] = useState(false);
+  // Hydrate browser-owned storage after SSR mount to avoid hydration mismatches.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setReady(true);
-  }, []);
-useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved)
+          setValue(normalizePersisted<T>(key, JSON.parse(saved), initial));
+      } catch {}
+      setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  useEffect(() => {
     if (ready) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
@@ -235,6 +242,12 @@ export default function AppShell() {
     [selectedEvent, setSelectedEvent] = useState<
       (typeof events)[number] | null
     >(null),
+    [officialEvents, setOfficialEvents] = useState<EventItem[]>(events),
+    [eventsFeedStatus, setEventsFeedStatus] = useState<"idle" | "loading" | "ready" | "unavailable">("idle"),
+    [eventsFeedScope, setEventsFeedScope] = useState<"local" | "year">("local"),
+    [eventsFeedYear, setEventsFeedYear] = useState<number | null>(null),
+    [allCalendarEvents, setAllCalendarEvents] = useState<EventItem[]>([]),
+    [allCalendarStatus, setAllCalendarStatus] = useState<"idle" | "loading" | "ready" | "unavailable">("idle"),
     [modal, setModal] = useState<"cart" | "qr" | null>(null),
     [qrPlace, setQrPlace] = useState<DestinationProfile | null>(null),
     [langOpen, setLangOpen] = useState(false),
@@ -507,6 +520,103 @@ export default function AppShell() {
         p.longitude !== null,
     );
   }, [approvedDestinations, allUnits, position, radiusKm, manualProvinceId]);
+  const eventProvinceId = useMemo(() => {
+    if (manualProvinceId !== "all") return manualProvinceId;
+    if (!position) return null;
+    const nearest = approvedDestinations
+      .filter(
+        (place) =>
+          place.coordinates_status === "verified" &&
+          place.latitude !== null &&
+          place.longitude !== null,
+      )
+      .map((place) => ({
+        provinceId: place.province_id,
+        distance: distanceKm(position, [place.latitude!, place.longitude!]),
+      }))
+      .sort((a, b) => a.distance - b.distance)[0];
+    return nearest && nearest.distance <= 100 ? nearest.provinceId : null;
+  }, [approvedDestinations, manualProvinceId, position]);
+  const nearbyEvents = useMemo(
+    () =>
+      eventProvinceId
+        ? (eventsFeedScope === "year"
+            ? officialEvents
+            : officialEvents.filter(
+            (event) =>
+              event.province_id === eventProvinceId &&
+              eventStatus(event) !== "ended",
+          ))
+        : [],
+    [eventProvinceId, eventsFeedScope, officialEvents],
+  );
+  const nearDateEvents = useMemo(() => {
+    const now = Date.now();
+    return allCalendarEvents
+      .sort((a, b) => {
+        const distance = (event: EventItem) => {
+          const start = new Date(event.start).getTime();
+          const end = new Date(event.end).getTime();
+          return now < start ? start - now : now > end ? now - end : 0;
+        };
+        return distance(a) - distance(b);
+      })
+      .slice(0, 4);
+  }, [allCalendarEvents]);
+  useEffect(() => {
+    if (!eventProvinceId) {
+      setOfficialEvents([]);
+      setEventsFeedStatus("idle");
+      setEventsFeedScope("local");
+      setEventsFeedYear(null);
+      return;
+    }
+    let active = true;
+    setOfficialEvents([]);
+    setEventsFeedStatus("loading");
+    setEventsFeedScope("local");
+    fetch(`/api/events?provinceId=${encodeURIComponent(eventProvinceId)}`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load official events");
+        return response.json();
+      })
+      .then((data) => {
+        if (active && Array.isArray(data?.events)) {
+          setOfficialEvents(data.events as EventItem[]);
+          setEventsFeedScope(data.scope === "year" ? "year" : "local");
+          setEventsFeedYear(typeof data.year === "number" ? data.year : null);
+          setEventsFeedStatus(data.sourceMode === "unavailable" ? "unavailable" : "ready");
+        }
+      })
+      .catch(() => {
+        if (active) setEventsFeedStatus("unavailable");
+      });
+    return () => {
+      active = false;
+    };
+  }, [eventProvinceId]);
+  useEffect(() => {
+    if (page !== "home" && page !== "events") return;
+    let active = true;
+    setAllCalendarEvents([]);
+    setAllCalendarStatus("loading");
+    fetch("/api/events", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load the Vietnam Tourism calendar");
+        return response.json();
+      })
+      .then((data) => {
+        if (!active || !Array.isArray(data?.events)) return;
+        setAllCalendarEvents(data.events as EventItem[]);
+        setAllCalendarStatus(data.sourceMode === "unavailable" ? "unavailable" : "ready");
+      })
+      .catch(() => {
+        if (active) setAllCalendarStatus("unavailable");
+      });
+    return () => {
+      active = false;
+    };
+  }, [page]);
   const mapPlaces = useMemo(() => {
     return sortedNearby.filter(
       (p) =>
@@ -594,6 +704,8 @@ export default function AppShell() {
     navigator.geolocation.getCurrentPosition(
       (p) => {
         setPosition([p.coords.latitude, p.coords.longitude]);
+        setManualProvinceId("all");
+        setManualPlaceId("");
         setLocationDenied(false);
         setLocating(false);
         tell(tr("locationFound"));
@@ -1021,6 +1133,31 @@ export default function AppShell() {
           <section className="content section">
             <div className="section-head">
               <div>
+                <h2 className="section-title">{tr("upcomingEventsTitle")}</h2>
+                <p className="section-subtitle">{tr("upcomingEventsSub")}</p>
+              </div>
+              <button className="link-button" onClick={() => go("events")}>
+                {tr("seeAll")} <ChevronRight size={13} />
+              </button>
+            </div>
+            <EventList
+              items={nearDateEvents}
+              emptyText={
+                allCalendarStatus === "loading"
+                  ? tr("loadingEvents")
+                  : allCalendarStatus === "unavailable"
+                    ? tr("officialEventsUnavailable")
+                    : tr("noUpcomingEvents")
+              }
+              displayMode="all"
+              locale={locale}
+              onOpen={(e) => setSelectedEvent(e)}
+              t={tr}
+            />
+          </section>
+          <section className="content section">
+            <div className="section-head">
+              <div>
                 <h2 className="section-title">{tr("eventsTitle")}</h2>
                 <p className="section-subtitle">{tr("eventsSub")}</p>
               </div>
@@ -1029,6 +1166,9 @@ export default function AppShell() {
               </button>
             </div>
             <EventList
+              items={nearbyEvents}
+              emptyText={eventEmptyText(eventProvinceId, eventsFeedStatus, tr)}
+              displayMode={eventsFeedScope}
               locale={locale}
               onOpen={(e) => setSelectedEvent(e)}
               t={tr}
@@ -1395,8 +1535,22 @@ export default function AppShell() {
       return (
         <>
           <PageHead title={tr("eventsTitle")} subtitle={tr("eventsSub")} />
-          <div className="notice">{tr("verified")}.</div>
+          <div className="notice">
+            {tr("eventsAllNote")}{" "}
+            <a href="https://vietnam.travel/vi/event/" target="_blank" rel="noreferrer">
+              {tr("officialCalendar")} <ExternalLink size={12} />
+            </a>
+          </div>
           <EventList
+            items={allCalendarEvents}
+            emptyText={
+              allCalendarStatus === "loading"
+                ? tr("loadingEvents")
+                : allCalendarStatus === "unavailable"
+                  ? tr("officialEventsUnavailable")
+                  : tr("noOfficialEventsNearby")
+            }
+            displayMode="all"
             locale={locale}
             onOpen={(e) => setSelectedEvent(e)}
             t={tr}
@@ -2555,34 +2709,99 @@ function ProductCard({
     </article>
   );
 }
+function eventEmptyText(
+  provinceId: string | null,
+  status: "idle" | "loading" | "ready" | "unavailable",
+  t: (key: string) => string,
+): string {
+  if (!provinceId) return t("eventsLocationPrompt");
+  if (status === "loading") return t("loadingEvents");
+  if (status === "unavailable") return t("officialEventsUnavailable");
+  return t("noOfficialEventsNearby");
+}
+function officialEventDate(event: EventItem): string {
+  const start = new Date(event.start);
+  const end = new Date(event.end);
+  const format = (date: Date) =>
+    `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}`;
+  return start.getFullYear() === end.getFullYear()
+    ? `${format(start)}–${format(end)} · ${end.getFullYear()}`
+    : `${format(start)}/${start.getFullYear()}–${format(end)}/${end.getFullYear()}`;
+}
 function EventList({
+  items,
+  emptyText,
+  displayMode,
   locale,
   onOpen,
   t,
 }: {
+  items: typeof events;
+  emptyText: string;
+  displayMode: "local" | "year" | "all";
   locale: Locale;
   onOpen: (e: (typeof events)[number]) => void;
   t: (s: string) => string;
 }) {
+  if (items.length === 0)
+    return (
+      <div className="empty-state">
+        <p>{emptyText}</p>
+        <a href="https://vietnam.travel/vi/event/" target="_blank" rel="noreferrer">
+          {t("officialCalendar")} <ExternalLink size={13} />
+        </a>
+      </div>
+    );
   return (
-    <div className="event-list">
-      {events.map((e) => {
+    <div className={displayMode !== "local" ? "event-list event-list--official" : "event-list"}>
+      {items.map((e) => {
         const status = eventStatus(e);
         const badgeClass =
           status === "ongoing" ? "green" : status === "upcoming" ? "gold" : "";
+        if (displayMode !== "local")
+          return (
+            <article key={e.id} className="official-event-card">
+              <a className="official-event-card__image" href={e.source_url} target="_blank" rel="noreferrer">
+                {e.image ? (
+                  <Image src={e.image} alt="" width={480} height={270} unoptimized />
+                ) : (
+                  <span className="event-image-placeholder"><CalendarDays size={28} /></span>
+                )}
+              </a>
+              <div className="official-event-card__body">
+                <span className={`tag ${badgeClass}`}>{status === "ongoing" && <span className="live-dot" />}{t(status)}</span>
+                <span className="official-event-card__date">{officialEventDate(e)}</span>
+                <h3>{eventText(locale, e.id, "name", e.name)}</h3>
+                <p><MapPin size={12} /> {eventText(locale, e.id, "venue", e.venue)}</p>
+                <p>{eventText(locale, e.id, "description", e.description)}</p>
+                <a className="link-button" href={e.source_url} target="_blank" rel="noreferrer">
+                  {t("officialSource")} <ExternalLink size={12} />
+                </a>
+              </div>
+            </article>
+          );
         return (
           <article key={e.id} className="event-card">
-            <Image
-              src={e.image}
-              alt={eventText(locale, e.id, "name", e.name)}
-              width={230}
-              height={278}
-              unoptimized
-            />
+            {e.image ? (
+              <Image
+                src={e.image}
+                alt={eventText(locale, e.id, "name", e.name)}
+                width={230}
+                height={278}
+                unoptimized
+              />
+            ) : (
+              <div className="event-image-placeholder" aria-hidden="true">
+                <CalendarDays size={28} />
+              </div>
+            )}
             <div style={{ minWidth: 0 }}>
               <span className={`tag ${badgeClass}`}>
                 {status === "ongoing" && <span className="live-dot" />}
                 {t(status)}
+              </span>
+              <span className={`tag ${e.schedule_status === "planned" ? "gold" : "green"}`}>
+                {t(e.schedule_status === "planned" ? "eventPlanned" : "eventOfficial")}
               </span>
               <h3>{eventText(locale, e.id, "name", e.name)}</h3>
               <p>
@@ -2595,6 +2814,9 @@ function EventList({
               <button className="link-button" onClick={() => onOpen(e)}>
                 {t("details")} <ChevronRight size={13} />
               </button>
+              <a className="link-button" href={e.source_url} target="_blank" rel="noreferrer">
+                {t("officialSource")} <ExternalLink size={12} />
+              </a>
             </div>
           </article>
         );
@@ -2619,14 +2841,20 @@ function EventModal({
       closeLabel={t("close")}
       onClose={onClose}
     >
-      <Image
-        src={event.image}
-        alt={eventText(locale, event.id, "name", event.name)}
-        width={900}
-        height={500}
-        unoptimized
-        style={{ width: "100%", height: 210, objectFit: "cover" }}
-      />
+      {event.image ? (
+        <Image
+          src={event.image}
+          alt={eventText(locale, event.id, "name", event.name)}
+          width={900}
+          height={500}
+          unoptimized
+          style={{ width: "100%", height: 210, objectFit: "cover" }}
+        />
+      ) : (
+        <div className="event-modal-image-placeholder" aria-hidden="true">
+          <CalendarDays size={42} />
+        </div>
+      )}
       <div style={{ padding: "16px 18px 20px" }}>
         <span
           className={`tag ${
@@ -2650,9 +2878,11 @@ function EventModal({
         <p className="subtle">
           <Navigation size={13} /> {event.address}
         </p>
-        <p style={{ fontSize: 12, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, lineHeight: 1.7 }}>
           {eventText(locale, event.id, "description", event.description)}
         </p>
+        <p className="subtle">{t(event.schedule_status === "planned" ? "eventPlanned" : "eventOfficial")}</p>
+        <p><a href={event.source_url} target="_blank" rel="noreferrer"><ExternalLink size={13} /> {t("officialSource")}: {event.source_name}</a></p>
         {!event.verified && <div className="notice">{t("verified")}</div>}
         <div className="notice">{t("eventNotBookable")}</div>
       </div>
@@ -2734,20 +2964,14 @@ function PlaceModal({
       onClose={onClose}
     >
       {coverUrl ? (
-        <Image
-          src={coverUrl}
-          alt={resolvedName.text ?? p.name}
-          width={900}
-          height={500}
-          unoptimized
-          style={{ width: "100%", height: 220, objectFit: "cover" }}
-        />
+        <DestinationProfileGallery images={p.image_urls} alt={resolvedName.text ?? p.name} />
       ) : (
         <div className="modal-no-image">
           <span>{p.province_name} · {p.region}</span>
           <small>{t("notUpdated")}</small>
         </div>
       )}
+      {p.image_attributions?.[0]?.copyright && <p className="subtle" style={{ padding: "0 14px", margin: "6px 0" }}>Image credit: {p.image_attributions[0].copyright}{p.image_attributions[0].source ? <> · <a href={p.image_attributions[0].source} target="_blank" rel="noreferrer">Source</a></> : null}</p>}
       <div style={{ padding: "15px 18px 19px" }}>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
           <span className="tag">{p.category || categoryName(p.type, t)}</span>
@@ -2764,18 +2988,18 @@ function PlaceModal({
             <Globe size={12} /> {t("translationPendingNotice")}
           </div>
         )}
-        <p style={{ fontSize: 12, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, lineHeight: 1.7 }}>
           {resolvedDesc.text ?? p.short_description}
         </p>
         {resolvedStory.text && (
           <>
-            <h3 style={{ fontSize: 13 }}>{t("story")}</h3>
+            <h3 style={{ fontSize: 15 }}>{t("story")}</h3>
             <p className="subtle">{resolvedStory.text}</p>
           </>
         )}
         {p.experiences.length > 0 && (
           <>
-            <h3 style={{ fontSize: 13 }}>{t("experiencesLabel")}</h3>
+            <h3 style={{ fontSize: 15 }}>{t("experiencesLabel")}</h3>
             <p className="subtle">{p.experiences.join(" · ")}</p>
           </>
         )}
@@ -2864,6 +3088,20 @@ function PlaceModal({
       </div>
     </Modal>
   );
+}
+
+function DestinationProfileGallery({ images, alt }: { images: string[]; alt: string }) {
+  const [active, setActive] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+  const touchStart = useState<{ x: number; y: number } | null>(null);
+  const move = (direction: number) => setActive((index) => (index + direction + images.length) % images.length);
+  return <div>
+    <button type="button" onClick={() => setFullscreen(true)} aria-label="Open image fullscreen" style={{ border: 0, padding: 0, width: "100%", background: "transparent" }}>
+      <Image src={images[active]} alt={alt} width={1200} height={675} unoptimized priority={active === 0} style={{ width: "100%", height: 230, objectFit: "cover" }} onTouchStart={(e) => { touchStart[1]({ x: e.touches[0].clientX, y: e.touches[0].clientY }); }} onTouchEnd={(e) => { const start = touchStart[0]; if (!start) return; const dx = e.changedTouches[0].clientX - start.x; const dy = e.changedTouches[0].clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1); }} />
+    </button>
+    {images.length > 1 && <div style={{ display: "flex", gap: 6, overflowX: "auto", padding: "8px 12px" }}>{images.map((src, index) => <button key={`${src}-${index}`} type="button" onClick={() => setActive(index)} aria-label={`Show image ${index + 1}`} style={{ border: index === active ? "2px solid #85131a" : "1px solid #ddd", padding: 0, borderRadius: 6, flex: "0 0 78px", overflow: "hidden" }}><Image src={src} alt={`${alt} ${index + 1}`} width={96} height={64} unoptimized loading="lazy" style={{ display: "block", width: 78, height: 52, objectFit: "cover" }} /></button>)}</div>}
+    {fullscreen && <div role="dialog" aria-modal="true" aria-label={`${alt} image gallery`} onClick={() => setFullscreen(false)} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(0,0,0,.94)", display: "grid", placeItems: "center", padding: 16 }}><button type="button" aria-label="Close fullscreen gallery" onClick={() => setFullscreen(false)} style={{ position: "absolute", top: 16, right: 16, color: "white", background: "transparent", border: 0, fontSize: 30 }}>×</button><button type="button" onClick={(e) => { e.stopPropagation(); move(-1); }} style={{ position: "absolute", left: 10, color: "white", background: "transparent", border: 0, fontSize: 34 }}>‹</button><Image src={images[active]} alt={alt} width={1600} height={1000} unoptimized style={{ maxWidth: "100%", maxHeight: "86vh", width: "auto", height: "auto", objectFit: "contain" }} /><button type="button" onClick={(e) => { e.stopPropagation(); move(1); }} style={{ position: "absolute", right: 10, color: "white", background: "transparent", border: 0, fontSize: 34 }}>›</button></div>}
+  </div>;
 }
 function AuthPage({
   busy,

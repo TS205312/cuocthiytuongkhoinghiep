@@ -469,7 +469,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-01-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -486,7 +488,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-01-d01.jpg",
+          "copyright": "Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_Quarter_street_scene,_Hanoi_(1)_(38464672752).jpg",
+          "author": "Richard Mortel from Riyadh, Saudi Arabia",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Khu phố cổ Hà Nội, Hà Nội, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-01-d02",
@@ -506,7 +521,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-01-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -523,7 +540,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-01-d02.jpg",
+          "copyright": "Daderot (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Main_gate_-_Temple_of_Literature,_Hanoi_-_DSC04519.JPG",
+          "author": "Daderot",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Văn Miếu – Quốc Tử Giám, Hà Nội, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-01-d03",
@@ -543,7 +573,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-01-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -560,7 +592,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-01-d03.jpg",
+          "copyright": "松岡明芳 (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:X%C3%A3_B%C3%A1t_Tr%C3%A0ng%E3%80%81%E9%89%A2%E5%A1%B2%E7%A4%BE_%E3%83%90%E3%83%81%E3%83%A3%E3%83%B3%E6%9D%91_DSCF2654.JPG",
+          "author": "松岡明芳",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Làng gốm Bát Tràng, Hà Nội, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-02-d01",
@@ -580,7 +625,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-02-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -597,7 +644,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-02-d01.jpg",
+          "copyright": "Jakub Hałun (CC BY 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Sea_on_the_southeast_coast_of_Cat_Ba_Island_in_Vietnam,_20240131_1332_4629.jpg",
+          "author": "Jakub Hałun",
+          "license_name": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "image_role": "cover",
+          "alt_text": "Quần đảo Cát Bà, Hải Phòng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-02-d02",
@@ -617,7 +677,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-02-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -634,7 +696,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-02-d02.jpg",
+          "copyright": "VŨ HÙNG",
+          "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A3o_H%C3%B2n_D%E1%BA%A5u,_%C4%90%E1%BB%93_S%C6%A1n,_H%E1%BA%A3i_Ph%C3%B2ng_-_panoramio.jpg",
+          "author": "VŨ HÙNG",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Đồ Sơn, Hải Phòng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-02-d03",
@@ -654,7 +729,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-02-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -671,7 +748,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-02-d03.jpg",
+          "copyright": "haiduongtours (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Con_Son_Kiep_Bac_Haiduong.jpg",
+          "author": "haiduongtours",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Quần thể Côn Sơn – Kiếp Bạc, Hải Phòng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-03-d01",
@@ -691,7 +781,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-03-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -708,7 +800,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-03-d01.jpg",
+          "copyright": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Vietnam,_Hue,_Imperial_City_of_Hue,_Enclosure.jpg",
+          "author": "Vyacheslav Argenberg",
+          "license_name": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "image_role": "cover",
+          "alt_text": "Đại Nội Huế, Huế, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-03-d02",
@@ -728,7 +833,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-03-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -745,7 +852,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-03-d02.jpg",
+          "copyright": "Nowic (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Hue_-_Tomb_of_Emperor_Tu_Duc_-_006.jpg",
+          "author": "Nowic",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Quần thể lăng vua Nguyễn, Huế, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-03-d03",
@@ -765,7 +885,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-03-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -782,7 +904,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-03-d03.jpg",
+          "copyright": "SerChevalerie (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Thien_Mu_Pagoda_in_February_2025.jpg",
+          "author": "SerChevalerie",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Chùa Thiên Mụ, Huế, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-04-d01",
@@ -802,7 +937,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-04-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -819,7 +956,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-04-d01.jpg",
+          "copyright": "© Steffen Schmitz ( Carschten ) / Wikimedia Commons / CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "author": "Steffen Schmitz ( more photos )",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Phố cổ Hội An, Đà Nẵng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-04-d02",
@@ -839,7 +989,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-04-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -856,7 +1008,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-04-d02.jpg",
+          "copyright": "JL Cogburn (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary,_Vietnam,_2017_(52415207572).jpg",
+          "author": "JL Cogburn",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Khu đền tháp Mỹ Sơn, Đà Nẵng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-04-d03",
@@ -876,7 +1041,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-04-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -893,7 +1060,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-04-d03.jpg",
+          "copyright": "Muralikrishna m (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_Mountains_-_Ngu_Hanh_Son_District_-_South_of_Da_Nang_City_-_Vietnam_(1).jpg",
+          "author": "Muralikrishna m",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Danh thắng Ngũ Hành Sơn, Đà Nẵng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-05-d01",
@@ -913,7 +1093,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-05-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -930,7 +1112,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-05-d01.jpg",
+          "copyright": "\"Independence Palace or Reunification Palace (12110625233)\" by Clay Gilliland is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.",
+          "source": "https://commons.wikimedia.org/w/index.php?curid=31660037",
+          "author": "Clay Gilliland",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "image_role": "cover",
+          "alt_text": "Dinh Độc Lập, Thành phố Hồ Chí Minh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-05-d02",
@@ -950,7 +1145,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-05-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -967,7 +1164,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-05-d02.jpg",
+          "copyright": "\"Vietnam-0282 - Tunnel Entrance, tight\" by archer10 (Dennis) is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.",
+          "source": "https://www.flickr.com/photos/22490717@N02/3311542774",
+          "author": "archer10 (Dennis)",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "image_role": "cover",
+          "alt_text": "Địa đạo Củ Chi, Thành phố Hồ Chí Minh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-05-d03",
@@ -987,7 +1197,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-05-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1004,7 +1216,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-05-d03.jpg",
+          "copyright": "[Tycho] talk , http://shansov.net (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg",
+          "author": "[Tycho] talk , http://shansov.net",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Côn Đảo, Thành phố Hồ Chí Minh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-06-d01",
@@ -1024,7 +1249,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-06-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1041,7 +1268,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-06-d01.jpg",
+          "copyright": "Jean-Marc Astesana from Voisins le Bretonneux, France (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Cai_Rang_floating_market_(15886375226).jpg",
+          "author": "Jean-Marc Astesana from Voisins le Bretonneux, France",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Chợ nổi Cái Răng, Cần Thơ, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-06-d02",
@@ -1061,7 +1301,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-06-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1078,7 +1320,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-06-d02.jpg",
+          "copyright": "Thuydaonguyen (CC BY 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_c%E1%BB%95_B%C3%ACnh_Th%E1%BB%A7y_1.jpg",
+          "author": "Thuydaonguyen",
+          "license_name": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "image_role": "cover",
+          "alt_text": "Nhà cổ Bình Thủy, Cần Thơ, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-06-d03",
@@ -1135,7 +1390,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-07-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1152,7 +1409,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-07-d01.jpg",
+          "copyright": "Vyacheslav Argenberg (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Cat_Tien_National_Park,_Vietnam.jpg",
+          "author": "Vyacheslav Argenberg",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Vườn quốc gia Cát Tiên, Đồng Nai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-07-d02",
@@ -1172,7 +1442,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-07-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1189,7 +1461,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-07-d02.jpg",
+          "copyright": "Phương Huy (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A3o_%C3%93_%E1%BB%9F_%C4%90%E1%BB%93ng_Nai_th9n2019_(h%E1%BB%93_Tr%E1%BB%8B_An)_(3).jpg",
+          "author": "Phương Huy",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Hồ Trị An, Đồng Nai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-07-d03",
@@ -1209,7 +1494,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-07-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1226,7 +1513,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-07-d03.jpg",
+          "copyright": "Lam Tr Th",
+          "source": "https://commons.wikimedia.org/wiki/File:B%E1%BB%ADu_Long,_Bien_Hoa,_Dong_Nai,_Vietnam_-_panoramio_(2).jpg",
+          "author": "Lam Tr Th",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Khu du lịch Bửu Long, Đồng Nai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-08-d01",
@@ -1246,7 +1546,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-08-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1263,7 +1565,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-08-d01.jpg",
+          "copyright": "Syced (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_bay_tourism.jpg",
+          "author": "Syced",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Vịnh Hạ Long, Quảng Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-08-d02",
@@ -1283,7 +1598,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-08-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1300,7 +1617,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-08-d02.jpg",
+          "copyright": "Thang Nguyen from Nottingham, United Kingdom (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:C%C3%A1p_treo_n%C3%BAi_Y%C3%AAn_T%E1%BB%AD.jpg",
+          "author": "Thang Nguyen from Nottingham, United Kingdom",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Yên Tử, Quảng Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-08-d03",
@@ -1320,7 +1650,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-08-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1337,7 +1669,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-08-d03.jpg",
+          "copyright": "\"Sunset at Co To Island\" by nguyenvanhoa.ulis is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+          "source": "https://www.flickr.com/photos/98018079@N05/37159449465",
+          "author": "nguyenvanhoa.ulis",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "image_role": "cover",
+          "alt_text": "Đảo Cô Tô, Quảng Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-09-d01",
@@ -1357,7 +1702,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-09-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1374,7 +1721,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-09-d01.jpg",
+          "copyright": "Vanminhhanoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Quan_ho_bac_ninh_o_ha_noi.jpg",
+          "author": "Vanminhhanoi at Vietnamese Wikipedia",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "image_role": "cover",
+          "alt_text": "Không gian dân ca Quan họ, Bắc Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-09-d02",
@@ -1394,7 +1754,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-09-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1411,7 +1773,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-09-d02.jpg",
+          "copyright": "Jean-Pierre Dalbéra (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_B%C3%BAt_Th%C3%A1p.jpg",
+          "author": "Jean-Pierre Dalbéra",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Chùa Bút Tháp, Bắc Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-09-d03",
@@ -1468,7 +1843,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-10-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1485,7 +1862,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-10-d01.jpg",
+          "copyright": "jankgo (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ban_Gioc_-_Detian_Falls2.jpg",
+          "author": "jankgo",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Thác Bản Giốc, Cao Bằng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-10-d02",
@@ -1505,7 +1895,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-10-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1522,7 +1914,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-10-d02.jpg",
+          "copyright": "Bùi Thụy Đào Nguyên (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg",
+          "author": "Bùi Thụy Đào Nguyên",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Động Ngườm Ngao, Cao Bằng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-10-d03",
@@ -1912,7 +2317,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-14-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1929,7 +2336,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-14-d01.jpg",
+          "copyright": "Minh Chu (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:M%E1%BA%ABu_S%C6%A1n.jpg",
+          "author": "Minh Chu",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Mẫu Sơn, Lạng Sơn, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-14-d02",
@@ -1949,7 +2369,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-14-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -1966,7 +2388,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-14-d02.jpg",
+          "copyright": "[Tycho] (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%99ng_Tam_Thanh.JPG",
+          "author": "[Tycho]",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Động Tam Thanh – Nhị Thanh, Lạng Sơn, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-14-d03",
@@ -1986,7 +2421,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-14-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2003,7 +2440,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-14-d03.jpg",
+          "copyright": "Bùi Thụy Đào Nguyên (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Chi_L%C4%83ng_3.jpg",
+          "author": "Bùi Thụy Đào Nguyên",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Ải Chi Lăng, Lạng Sơn, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-15-d01",
@@ -2023,7 +2473,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-15-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2040,7 +2492,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-15-d01.jpg",
+          "copyright": "Liftold at Vietnamese Wikipedia",
+          "source": "https://commons.wikimedia.org/wiki/File:Kim_Lien_Monuments_Park.JPG",
+          "author": "Liftold at Vietnamese Wikipedia",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Khu di tích Kim Liên, Nghệ An, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-15-d02",
@@ -2060,7 +2525,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-15-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2077,7 +2544,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-15-d02.jpg",
+          "copyright": "KoheiU (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:PU_MAT_NATIONAL_PARK_Con_Cuong,_Nghe_An,_Vietnam.jpg",
+          "author": "KoheiU",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Vườn quốc gia Pù Mát, Nghệ An, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-15-d03",
@@ -2097,7 +2577,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-15-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2114,7 +2596,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-15-d03.jpg",
+          "copyright": "Bùi Thụy Đào Nguyên (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:B%C3%A3i_bi%E1%BB%83n_C%E1%BB%ADa_L%C3%B2..jpg",
+          "author": "Bùi Thụy Đào Nguyên",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Biển Cửa Lò, Nghệ An, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-16-d01",
@@ -2171,7 +2666,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-16-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2188,7 +2685,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-16-d02.jpg",
+          "copyright": "Linh Pham linharex (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Man_alone_in_T%E1%BA%A3_X%C3%B9a_03-03-2017.jpg",
+          "author": "Linh Pham linharex",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Tà Xùa, Sơn La, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-16-d03",
@@ -2208,7 +2718,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-16-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2225,7 +2737,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-16-d03.jpg",
+          "copyright": "ChieuTimViet",
+          "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_t%C3%B9_S%C6%A1n_La_-_panoramio.jpg",
+          "author": "ChieuTimViet",
+          "license_name": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "image_role": "cover",
+          "alt_text": "Nhà tù Sơn La, Sơn La, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-17-d01",
@@ -2245,7 +2770,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-17-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2262,7 +2789,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-17-d01.jpg",
+          "copyright": "Khoailangvietnam (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ky-bi-doi-rong-da-mat-dau-o-thanh-nha-ho.jpg",
+          "author": "Khoailangvietnam",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Thành nhà Hồ, Thanh Hóa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-17-d02",
@@ -2282,7 +2822,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-17-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2299,7 +2841,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-17-d02.jpg",
+          "copyright": "\"Terrace Field at Pu Luong\" by nguyenvanhoa.ulis is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+          "source": "https://www.flickr.com/photos/98018079@N05/33596640793",
+          "author": "nguyenvanhoa.ulis",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "image_role": "cover",
+          "alt_text": "Khu bảo tồn thiên nhiên Pù Luông, Thanh Hóa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-17-d03",
@@ -2319,7 +2874,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-17-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2336,7 +2893,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-17-d03.jpg",
+          "copyright": "Nguyễn Thanh Quang (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:B%C3%A3i_bi%E1%BB%83n_S%E1%BA%A7m_S%C6%A1n.JPG",
+          "author": "Nguyễn Thanh Quang",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Biển Sầm Sơn, Thanh Hóa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-18-d01",
@@ -2356,7 +2926,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-18-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2373,7 +2945,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-18-d01.jpg",
+          "copyright": "NKSTTSSHNVN (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Cao_nguy%C3%AAn_%C4%91%C3%A1_%C4%90%E1%BB%93ng_V%C4%83n_-_NKS.jpg",
+          "author": "NKSTTSSHNVN",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Cao nguyên đá Đồng Văn, Tuyên Quang, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-18-d02",
@@ -2393,7 +2978,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-18-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2410,7 +2997,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-18-d02.jpg",
+          "copyright": "Sabourock (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ha_Giang_Loop.jpg",
+          "author": "Sabourock",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Cung đường Hà Giang Loop, Tuyên Quang, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-18-d03",
@@ -2467,7 +3067,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-19-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2484,7 +3086,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-19-d01.jpg",
+          "copyright": "Jakub Hałun (CC BY 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1202_3586.jpg",
+          "author": "Jakub Hałun",
+          "license_name": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "image_role": "cover",
+          "alt_text": "Sa Pa, Lào Cai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-19-d02",
@@ -2504,7 +3119,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-19-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2521,7 +3138,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-19-d02.jpg",
+          "copyright": "Hadzunghiep (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Fansipan-vietnam.jpg",
+          "author": "Hadzunghiep",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Đỉnh Fansipan, Lào Cai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-19-d03",
@@ -2541,7 +3171,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-19-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2558,7 +3190,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-19-d03.jpg",
+          "copyright": "Mebayluon Paragliding (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Tandem_paragliding_over_golden_rice_terraces,_Lim_Mong,_Mu_Cang_Chai.jpg",
+          "author": "Mebayluon Paragliding",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Mù Cang Chải, Lào Cai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-20-d01",
@@ -2578,7 +3223,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-20-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2595,7 +3242,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-20-d01.jpg",
+          "copyright": "Pilip (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ba_Be_Lake_1.jpg",
+          "author": "Pilip",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Hồ Ba Bể, Thái Nguyên, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-20-d02",
@@ -2615,7 +3275,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-20-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2632,7 +3294,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-20-d02.jpg",
+          "copyright": "Minhminh284 (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:ATK_DINH_HOA.JPG",
+          "author": "Minhminh284",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "ATK Định Hóa, Thái Nguyên, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-20-d03",
@@ -2652,7 +3327,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-20-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2669,7 +3346,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-20-d03.jpg",
+          "copyright": "Khanhlinh061288 ( thảo luận ) 09:09, ngày 1 tháng 5 năm 2009 (UTC) (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Nh%E1%BA%A1c_n%C6%B0%E1%BB%9Bc_H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_1.JPG",
+          "author": "Khanhlinh061288 ( thảo luận ) 09:09, ngày 1 tháng 5 năm 2009 (UTC)",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Hồ Núi Cốc, Thái Nguyên, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-21-d01",
@@ -2689,7 +3379,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-21-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2706,7 +3398,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-21-d01.jpg",
+          "copyright": "trungydang",
+          "source": "https://commons.wikimedia.org/wiki/File:Suoi_Tien,_den_tho_Vua_Hung_-_panoramio.jpg",
+          "author": "trungydang",
+          "license_name": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "image_role": "cover",
+          "alt_text": "Khu di tích Đền Hùng, Phú Thọ, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-21-d02",
@@ -2726,7 +3431,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-21-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2743,7 +3450,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-21-d02.jpg",
+          "copyright": "Steven C. Price (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Bamboo-Harvesting,-Mai-Chau,-Vietnam.jpg",
+          "author": "Steven C. Price",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Mai Châu, Phú Thọ, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-21-d03",
@@ -2763,7 +3483,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-21-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2780,7 +3502,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-21-d03.jpg",
+          "copyright": "No machine-readable author provided. Mammique assumed (based on copyright claims). (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Tam_Dao.jpg",
+          "author": "No machine-readable author provided. Mammique assumed (based on copyright claims).",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "image_role": "cover",
+          "alt_text": "Tam Đảo, Phú Thọ, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-22-d01",
@@ -2911,7 +3646,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-23-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2928,7 +3665,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-23-d01.jpg",
+          "copyright": "Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Trang_An_Scenic_Landscape_Complex,_northern_Vietnam_(242)_(37635207745).jpg",
+          "author": "Richard Mortel from Riyadh, Saudi Arabia",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Quần thể danh thắng Tràng An, Ninh Bình, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-23-d02",
@@ -2948,7 +3698,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-23-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -2965,7 +3717,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-23-d02.jpg",
+          "copyright": "travel oriented (CC BY-SA 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Tam_C%E1%BB%91c-B%C3%ADch_%C4%90%E1%BB%99ng_in_Ninh_Binh_province.jpg",
+          "author": "travel oriented",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "image_role": "cover",
+          "alt_text": "Tam Cốc – Bích Động, Ninh Bình, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-23-d03",
@@ -2985,7 +3750,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-23-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3002,7 +3769,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-23-d03.jpg",
+          "copyright": "Casablanca1911",
+          "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_tho_Ph%C3%A1t_Diem.jpg",
+          "author": "Casablanca1911",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "image_role": "cover",
+          "alt_text": "Nhà thờ đá Phát Diệm, Ninh Bình, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-24-d01",
@@ -3022,7 +3802,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-24-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3039,7 +3821,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-24-d01.jpg",
+          "copyright": "[Tycho] talk , http://shansov.net (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Phong_Nha-Ke_Bang_cave3.jpg",
+          "author": "[Tycho] talk , http://shansov.net",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Phong Nha – Kẻ Bàng, Quảng Trị, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-24-d02",
@@ -3059,7 +3854,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-24-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3076,7 +3873,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-24-d02.jpg",
+          "copyright": "Margrethe Store from Norway (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Vinh_Moc_tunnels.jpg",
+          "author": "Margrethe Store from Norway",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Địa đạo Vịnh Mốc, Quảng Trị, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-24-d03",
@@ -3096,7 +3906,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-24-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3113,7 +3925,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-24-d03.jpg",
+          "copyright": "\"The Hien Luong bridge on Ben Hai river, Vietnam\" by Paul Mannix is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+          "source": "https://www.flickr.com/photos/19511776@N00/33741226305",
+          "author": "Paul Mannix",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "image_role": "cover",
+          "alt_text": "Đôi bờ Hiền Lương – Bến Hải, Quảng Trị, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-25-d01",
@@ -3133,7 +3958,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-25-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3150,7 +3977,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-25-d01.jpg",
+          "copyright": "Kim Yong Soo/Doosan …",
+          "source": "https://commons.wikimedia.org/wiki/File:Ly_Son_Island_01_-_panoramio.jpg",
+          "author": "Kim Yong Soo/Doosan …",
+          "license_name": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "image_role": "cover",
+          "alt_text": "Đảo Lý Sơn, Quảng Ngãi, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-25-d02",
@@ -3207,7 +4047,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-25-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3224,7 +4066,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-25-d03.jpg",
+          "copyright": "Weendang (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Pa_S%C4%A9_Waterfall,_Mang_Den_Vietnam.jpg",
+          "author": "Weendang",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Măng Đen, Quảng Ngãi, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-26-d01",
@@ -3244,7 +4099,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-26-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3261,7 +4118,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-26-d01.jpg",
+          "copyright": "Lê Hồ Bắc (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ky_Co_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg",
+          "author": "Lê Hồ Bắc",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Biển Quy Nhơn – Kỳ Co, Gia Lai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-26-d02",
@@ -3281,7 +4151,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-26-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3298,7 +4170,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-26-d02.jpg",
+          "copyright": "Hưng Hồ Bá (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Eo_Gi%C3%B3_-_Nh%C6%A1n_L%C3%BD.jpg",
+          "author": "Hưng Hồ Bá",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Eo Gió, Gia Lai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-26-d03",
@@ -3318,7 +4203,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-26-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3335,7 +4222,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-26-d03.jpg",
+          "copyright": "Phó Nháy ( talk ) (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Ho_T%27Nung_(2).jpg",
+          "author": "Phó Nháy ( talk )",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Biển Hồ T’Nưng, Gia Lai, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-27-d01",
@@ -3355,7 +4255,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-27-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3372,7 +4274,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-27-d01.jpg",
+          "copyright": "jetsun",
+          "source": "https://commons.wikimedia.org/wiki/File:V%C4%A9nh_Nguy%C3%AAn,_NHA_Trang,_Khanh_Hoa_Province,_Vietnam_-_panoramio.jpg",
+          "author": "jetsun",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Vịnh Nha Trang, Khánh Hòa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-27-d02",
@@ -3392,7 +4307,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-27-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3409,7 +4326,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-27-d02.jpg",
+          "copyright": "Karel Bilek (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Vinh_hy_bay.jpg",
+          "author": "Karel Bilek",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Vịnh Vĩnh Hy, Khánh Hòa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-27-d03",
@@ -3429,7 +4359,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-27-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3446,7 +4378,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-27-d03.jpg",
+          "copyright": "[Tycho] talk , http://shansov.net (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Po_Klong_Garai_00.jpg",
+          "author": "[Tycho] talk , http://shansov.net",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Tháp Po Klong Garai, Khánh Hòa, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-28-d01",
@@ -3466,7 +4411,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-28-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3483,7 +4430,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-28-d01.jpg",
+          "copyright": "\"Dalat market, Vietnam\" by Roy Kim is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+          "source": "https://commons.wikimedia.org/w/index.php?curid=5831102",
+          "author": "Roy Kim",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "image_role": "cover",
+          "alt_text": "Đà Lạt, Lâm Đồng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-28-d02",
@@ -3503,7 +4463,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-28-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3520,7 +4482,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-28-d02.jpg",
+          "copyright": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne,_Kitesurfing.jpg",
+          "author": "Vyacheslav Argenberg",
+          "license_name": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "image_role": "cover",
+          "alt_text": "Mũi Né, Lâm Đồng, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-28-d03",
@@ -3577,7 +4552,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-29-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3594,7 +4571,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-29-d01.jpg",
+          "copyright": "\"File:DKoehl Buon Don Mnong elephant blessing ceremony2 2012.jpg\" by Dan Koehl is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+          "source": "https://commons.wikimedia.org/w/index.php?curid=74545951",
+          "author": "Dan Koehl",
+          "license_name": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "image_role": "cover",
+          "alt_text": "Buôn Đôn, Đắk Lắk, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-29-d02",
@@ -3614,7 +4604,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-29-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3631,7 +4623,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-29-d02.jpg",
+          "copyright": "Y Kpia Mlo (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Dray_nur_waterfall.jpg",
+          "author": "Y Kpia Mlo",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Thác Dray Nur, Đắk Lắk, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-29-d03",
@@ -3651,7 +4656,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-29-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3668,7 +4675,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-29-d03.jpg",
+          "copyright": "Prince Roy (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Basalt_rocks_at_G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a.jpg",
+          "author": "Prince Roy",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Gành Đá Đĩa, Đắk Lắk, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-30-d01",
@@ -3688,7 +4708,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-30-d01.png"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3705,7 +4727,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-30-d01.png",
+          "copyright": "Trung Quân (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Qu%E1%BA%A7n_th%E1%BB%83_ch%C3%B9a_Th%C6%B0%E1%BB%A3ng_%E1%BB%9F_n%C3%BAi_B%C3%A0_%C4%90en.png",
+          "author": "Trung Quân",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Núi Bà Đen, Tây Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-30-d02",
@@ -3725,7 +4760,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-30-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3742,7 +4779,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-30-d02.jpg",
+          "copyright": "Steve Taylor from London, UK (CC BY 2.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:T%C3%A2y_Ninh_Holy_See_main_gate.jpg",
+          "author": "Steve Taylor from London, UK",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "image_role": "cover",
+          "alt_text": "Tòa Thánh Cao Đài, Tây Ninh, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-30-d03",
@@ -3836,7 +4886,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-31-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3853,7 +4905,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-31-d02.jpg",
+          "copyright": "ASM at Vietnamese Wikipedia",
+          "source": "https://commons.wikimedia.org/wiki/File:Ao_B%C3%A0_Om,_Tr%C3%A0_Vinh.jpg",
+          "author": "ASM at Vietnamese Wikipedia",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Ao Bà Om, Vĩnh Long, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-31-d03",
@@ -3910,7 +4975,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-32-d01.png"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -3927,7 +4994,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-32-d01.png",
+          "copyright": "Ckbk123 (CC BY-SA 4.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunlit_spider_webs_across_wet_grassland_at_Tr%C3%A0m_Chim_National_Park,_Vietnam,_19_July_2026.png",
+          "author": "Ckbk123",
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "image_role": "cover",
+          "alt_text": "Vườn quốc gia Tràm Chim, Đồng Tháp, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-32-d02",
@@ -3984,7 +5064,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-32-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -4001,7 +5083,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-32-d03.jpg",
+          "copyright": "\"Fruit Boat, Cai Be Floating Market, Vietnam\" by juliamaudlin is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+          "source": "https://www.flickr.com/photos/48028519@N05/51514753592",
+          "author": "juliamaudlin",
+          "license_name": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "image_role": "cover",
+          "alt_text": "Chợ nổi Cái Bè, Đồng Tháp, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-33-d01",
@@ -4095,7 +5190,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-33-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -4112,7 +5209,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-33-d03.jpg",
+          "copyright": "[Tycho] talk , http://shansov.net (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A1c_Li%C3%AAu_windpower_farm.jpg",
+          "author": "[Tycho] talk , http://shansov.net",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Cánh đồng điện gió Bạc Liêu, Cà Mau, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-34-d01",
@@ -4132,7 +5242,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-34-d01.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -4149,7 +5261,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-34-d01.jpg",
+          "copyright": "Quangpraha (CC0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Phu_Quoc_Island_02.jpg",
+          "author": "Quangpraha",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "image_role": "cover",
+          "alt_text": "Đảo Phú Quốc, An Giang, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-34-d02",
@@ -4169,7 +5294,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-34-d02.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -4186,7 +5313,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-34-d02.jpg",
+          "copyright": "Bùi Thụy Đào Nguyên (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:R%E1%BB%ABng_tr%C3%A0m_Tr%C3%A0_S%C6%B0.jpg",
+          "author": "Bùi Thụy Đào Nguyên",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Rừng tràm Trà Sư, An Giang, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     },
     {
       "id": "vn-34-d03",
@@ -4206,7 +5346,9 @@
       "opening_hours": null,
       "ticket_price": null,
       "official_website": null,
-      "image_urls": [],
+      "image_urls": [
+        "/images/destinations/vn-34-d03.jpg"
+      ],
       "qr_code_url": null,
       "data_status": "draft_needs_local_verification",
       "source_note": "Tên và mô tả là dữ liệu khởi tạo biên tập; cần đối chiếu với cơ quan quản lý điểm đến/đơn vị địa phương trước khi công khai. Không tự suy đoán tọa độ, giờ mở cửa hoặc giá vé.",
@@ -4223,7 +5365,20 @@
       ],
       "translation_status": "vi_only_translation_pending",
       "coordinates_status": "not_verified",
-      "source_status": "needs_local_or_official_source"
+      "source_status": "needs_local_or_official_source",
+      "image_attributions": [
+        {
+          "url": "/images/destinations/vn-34-d03.jpg",
+          "copyright": "Bùi Thụy Đào Nguyên (CC BY-SA 3.0)",
+          "source": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg",
+          "author": "Bùi Thụy Đào Nguyên",
+          "license_name": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "image_role": "cover",
+          "alt_text": "Miếu Bà Chúa Xứ Núi Sam, An Giang, Việt Nam",
+          "accessed_at": "2026-12-03"
+        }
+      ]
     }
   ],
   "source_references": [

@@ -4,7 +4,7 @@
 của các địa phương Việt Nam. Mã nguồn mở, chạy được trên Android (TWA/Capacitor) và iOS.
 
 - **Demo:** chạy `npm run dev` → http://localhost:3002
-- **Tài liệu:** `HUONG-DAN.md` (cấu trúc & debug), `docs/PLAY-STORE.md`, `docs/MOBILE-APPS.md`
+- **Tài liệu:** `docs/HUONG-DAN.md` (cấu trúc & debug), `docs/PLAY-STORE.md`, `docs/MOBILE-APPS.md`
 
 ## Đánh giá nhanh (dành cho ban giám khảo)
 

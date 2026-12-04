@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
+import { importNationalDestinationsToDb } from "./data/import_national_102";
 
 async function checkoutCart<T extends Record<string, unknown>>(
   db: PGlite,
@@ -51,6 +52,7 @@ describe("Supabase schema and row-level security", () => {
       "0003_public_visibility_hardening.sql",
       "0004_marketplace_checkout.sql",
       "0005_persistent_carts.sql",
+      "0006_national_destinations.sql",
     ]) {
       await db.exec(
         await readFile(
@@ -571,6 +573,89 @@ describe("Supabase schema and row-level security", () => {
       await db.exec(
         "reset role; select set_config('request.jwt.claim.sub','',false)",
       );
+    }
+  });
+
+  it("imports 34 units and 102 profiles safely, enforces draft RLS, and preserves Hue records", async () => {
+    const report = await importNationalDestinationsToDb(db);
+    expect(report.dbUnitsUpserted).toBe(34);
+    expect(report.backupSnapshotId).toBeTruthy();
+
+    const { rows: hueSites } = await db.query<{ slug: string }>(
+      "select slug from public.heritage_sites order by slug",
+    );
+    expect(hueSites.map((s) => s.slug)).toEqual([
+      "imperial-city-hue",
+      "thien-mu-pagoda-hue",
+    ]);
+
+    // Anon sees all 34 administrative units, approved profiles only, and zero drafts
+    await db.exec("set role anon");
+    try {
+      const { rows: unitRows } = await db.query<{ count: string }>(
+        "select count(*)::text as count from public.administrative_units",
+      );
+      expect(Number(unitRows[0].count)).toBe(34);
+
+      const { rows: publicDrafts } = await db.query<{ id: string }>(
+        "select id from public.destination_profiles where data_status = 'draft_needs_local_verification'",
+      );
+      expect(publicDrafts).toHaveLength(0);
+
+      const { rows: publicApproved } = await db.query<{ id: string }>(
+        "select id from public.destination_profiles where data_status = 'approved'",
+      );
+      expect(publicApproved.some((r) => r.id === "imperial-city")).toBe(true);
+    } finally {
+      await db.exec("reset role");
+    }
+
+    // Admin/editor can verify coordinates with source, approve profiles, and approve translations
+    await db.exec(
+      "set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false)",
+    );
+    try {
+      await expect(
+        db.query(
+          "select * from public.verify_destination_coordinates('vn-10-d01', 22.852, 106.723, '')",
+        ),
+      ).rejects.toThrow();
+
+      await db.query(
+        "select * from public.verify_destination_coordinates('vn-10-d01', 22.852, 106.723, 'OpenStreetMap verified')",
+      );
+      await expect(
+        db.query(
+          "select * from public.save_destination_translation('vn-10-d01', 'en', 'approved', '', '')",
+        ),
+      ).rejects.toThrow();
+
+      const { rows: transUpdated } = await db.query<{
+        translation_status: string;
+      }>(
+        "select translation_status from public.save_destination_translation('vn-10-d01', 'en', 'approved', 'Ban Gioc Waterfall', 'Scenic border waterfall in Cao Bang.', null, null)",
+      );
+      expect(transUpdated[0].translation_status).toBe(
+        "partial_translations_approved",
+      );
+
+      await db.query(
+        "select * from public.review_destination_profile('vn-10-d01', 'approved', 'Verified by local tourism board')",
+      );
+    } finally {
+      await db.exec(
+        "reset role; select set_config('request.jwt.claim.sub','',false)",
+      );
+    }
+
+    await db.exec("set role anon");
+    try {
+      const { rows } = await db.query<{ id: string }>(
+        "select id from public.destination_profiles where id = 'vn-10-d01'",
+      );
+      expect(rows).toHaveLength(1);
+    } finally {
+      await db.exec("reset role");
     }
   });
 });

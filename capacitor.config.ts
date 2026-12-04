@@ -5,8 +5,8 @@ const config: CapacitorConfig = {
   appName: "Chạm Việt",
   webDir: "out",
   server: {
-    url: "https://YOUR-DEPLOYED-DOMAIN",
-    cleartext: false,
+    url: process.env.CAPACITOR_SERVER_URL ?? "https://YOUR-DEPLOYED-DOMAIN",
+    cleartext: process.env.CAPACITOR_SERVER_URL?.startsWith("http://") ?? false,
   },
 };
 

@@ -260,7 +260,7 @@ end
 $$;
 
 revoke all on function public.can_edit_destinations() from public;
-grant execute on function public.can_edit_destinations() to authenticated;
+grant execute on function public.can_edit_destinations() to anon, authenticated;
 revoke all on function public.review_destination_profile(text, text, text) from public, anon;
 grant execute on function public.review_destination_profile(text, text, text) to authenticated;
 revoke all on function public.verify_destination_coordinates(text, double precision, double precision, text) from public, anon;

@@ -129,7 +129,7 @@ test("QR place links open the matching public place detail", async ({
 }) => {
   await page.goto("/?place=thien-mu");
   await expect(
-    page.getByRole("heading", { name: "Chùa Thiên Mụ" }),
+    page.getByRole("dialog").getByRole("heading", { name: "Chùa Thiên Mụ" }),
   ).toBeVisible();
 });
 
@@ -139,7 +139,7 @@ test("small-screen layout supports a translated interface", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await openApp(page);
   await page.getByRole("button", { name: "Ngôn ngữ" }).click();
-  await page.getByRole("button", { name: "English" }).click();
+  await page.getByRole("menuitem", { name: /English/ }).click();
   await expect(
     page.getByRole("heading", { name: "Discover Vietnam" }),
   ).toBeVisible();
@@ -278,4 +278,101 @@ test("verified map results respect the selected GPS radius", async ({
   await expect(page.locator(".list-card")).toHaveCount(3);
   await page.getByLabel("Bán kính").selectOption("1");
   await expect(page.locator(".list-card")).toHaveCount(2);
+});
+
+test("supports 34 provincial filters, legacy province name search, draft exclusion, and honest null fields", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page
+    .getByRole("navigation", { name: "Điều hướng chính" })
+    .getByRole("button", { name: "Khám phá", exact: true })
+    .click();
+
+  // All 34 provincial units are present in the province selector
+  const provinceSelect = page.getByLabel("Tỉnh/Thành phố");
+  await expect(provinceSelect.locator("option")).toHaveCount(35); // 1 all + 34 units
+
+  // Search by legacy province name "Quảng Nam" finds Phố cổ Hội An (now in Đà Nẵng)
+  const searchInput = page.getByPlaceholder("Tìm di sản, món ăn, sản phẩm...");
+  await searchInput.fill("Quảng Nam");
+  await expect(
+    page.getByRole("heading", { name: "Phố cổ Hội An" }),
+  ).toBeVisible();
+
+  // Search by legacy province name "Kiên Giang" finds Phú Quốc (now in An Giang)
+  await searchInput.fill("Kiên Giang");
+  await expect(
+    page.getByRole("heading", { name: "Phú Quốc" }),
+  ).toBeVisible();
+
+  // Draft profiles are NOT displayed as verified public places
+  await searchInput.fill("Thác Bản Giốc");
+  await expect(
+    page.getByRole("heading", { name: "Thác Bản Giốc" }),
+  ).toHaveCount(0);
+
+  // Open verified Hue detail and confirm unverified hours/price show "Chưa cập nhật"
+  await searchInput.fill("Đại Nội");
+  await page.getByRole("button", { name: "Đại Nội Huế" }).click();
+  await expect(page.getByText(/Giờ hoạt động:\s*Chưa cập nhật/)).toBeVisible();
+  await expect(page.getByText(/Giá vé:\s*Chưa cập nhật/)).toBeVisible();
+  await page.getByRole("button", { name: "Đóng" }).click();
+
+  // Open 34 Provinces directory and filter a province with 0 approved public profiles
+  await searchInput.fill("");
+  await page.getByRole("button", { name: "34 Tỉnh/Thành & 6 Vùng" }).click();
+  await expect(page.locator(".province-card")).toHaveCount(34);
+  await provinceSelect.selectOption("vn-10");
+  await expect(
+    page.getByText("Chưa có hồ sơ công khai đã duyệt tại địa phương này"),
+  ).toBeVisible();
+});
+
+test("GPS denial opens manual province and location picker fallback", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: {
+        getCurrentPosition: (
+          _success: unknown,
+          error: (value: { code: number }) => void,
+        ) => error({ code: 1 }),
+      },
+    }),
+  );
+  await openApp(page);
+  await page
+    .getByRole("navigation", { name: "Điều hướng chính" })
+    .getByRole("button", { name: "Bản đồ", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Dùng vị trí của tôi" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Chọn tỉnh/thành & địa điểm thủ công" }),
+  ).toBeVisible();
+  await page
+    .getByLabel("Chọn tỉnh/thành & địa điểm thủ công - Tỉnh/Thành phố")
+    .selectOption("vn-04");
+  await expect(
+    page.getByRole("heading", { name: "Phố cổ Hội An" }),
+  ).toBeVisible();
+});
+
+test("desktop layout loads styles cleanly with no horizontal overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openApp(page);
+  const bg = await page
+    .locator(".app-header")
+    .evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(bg).toContain("gradient");
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
 });

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://cham-viet.vercel.app",
+  ),
   title: {
     default: "Chạm Việt — Khám phá di sản & đặc sản Việt Nam",
     template: "%s | Chạm Việt",
@@ -106,8 +110,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://media-cdn-v2.laodong.vn" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
       </head>
       <body>{children}</body>
     </html>
